@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>샘플 B: 다크 트레이딩형 — 대한민국 현황판</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #06090f;
+      color: #f1f5f9;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #0d131f;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+    }
+    .live-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .m-box {
+      background: #0d131f;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .m-box .k { font-size: 11.5px; color: #94a3b8; }
+    .m-box .v {
+      font-family: ui-monospace, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 5px 0 3px;
+    }
+    .m-box .d { font-size: 11.5px; font-weight: 600; }
+    .mint { color: #34d399; }
+    .coral { color: #fb7185; }
+    .cyan { color: #38bdf8; }
+    .amber { color: #fbbf24; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .t-card {
+      background: linear-gradient(180deg, #11192a 0%, #0b101b 100%);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .t-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+    .t-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .t-code {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .t-card h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+    .t-card p { margin: 0 0 14px; font-size: 13px; color: #94a3b8; }
+    .spark {
+      background: #070b13;
+      border: 1px solid #172033;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <span>⚡ KPAN24 TERMINAL</span>
+        <span class="live-pill">LIVE DATA</span>
+      </div>
+      <span style="font-size:12px; color:#64748b;">샘플 B · 다크 트레이딩형</span>
+    </nav>
+
+    <section class="metrics-row">
+      <div class="m-box">
+        <div class="k">자영업자 총수</div>
+        <div class="v">573.7만</div>
+        <div class="d coral">일평균 -834곳 순감</div>
+      </div>
+      <div class="m-box">
+        <div class="k">서울 아파트 매매</div>
+        <div class="v cyan">-0.05%</div>
+        <div class="d mint">전세 +0.10% (12.1주)</div>
+      </div>
+      <div class="m-box">
+        <div class="k">수도권 경매 낙찰가율</div>
+        <div class="v amber">83.3%</div>
+        <div class="d coral">전주比 -4.2%p 연저점</div>
+      </div>
+      <div class="m-box">
+        <div class="k">전국 미분양</div>
+        <div class="v">67,412</div>
+        <div class="d coral">악성 27,545호 (+2.2%)</div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <a class="t-card" href="/self-employed/">
+        <div>
+          <div class="t-head">
+            <span class="t-code">KR-BIZ · 자영업</span>
+            <span class="coral" style="font-size:12px; font-weight:700;">▼ 1.32x 폐업우위</span>
+          </div>
+          <h2>대한민국 자영업자 현황판</h2>
+          <p>일평균 폐업 3,448건 vs 신규 오픈 2,613건. 10년 시계열 주식 차트 수록.</p>
+        </div>
+        <div class="spark">
+          <div>
+            <div style="font-size:11px; color:#64748b;">가동사업자</div>
+            <div style="font-family:monospace; font-weight:800; font-size:15px;">1,046만 개</div>
+          </div>
+          <svg width="96" height="32" viewBox="0 0 96 32" fill="none">
+            <path d="M2 20 L18 16 L34 10 L50 5 L66 13 L82 19 L94 24" stroke="#34d399" stroke-width="2"/>
+            <path d="M2 26 L18 27 L34 25 L50 28 L66 22 L82 16 L94 7" stroke="#fb7185" stroke-width="2"/>
+          </svg>
+        </div>
+      </a>
+
+      <a class="t-card" href="/real-estate/">
+        <div>
+          <div class="t-head">
+            <span class="t-code">KR-RE · 부동산·경매</span>
+            <span class="amber" style="font-size:12px; font-weight:700;">83.3% 연저점</span>
+          </div>
+          <h2>부동산 · 경매 지표</h2>
+          <p>수도권 아파트 매매·전세 지수, 전국 미분양, 법원경매 낙찰가율 대시보드.</p>
+        </div>
+        <div class="spark">
+          <div>
+            <div style="font-size:11px; color:#64748b;">평균 응찰자</div>
+            <div style="font-family:monospace; font-weight:800; font-size:15px;">6.0명 (인천 7.1)</div>
+          </div>
+          <svg width="96" height="32" viewBox="0 0 96 32" fill="none">
+            <path d="M2 10 L18 12 L34 14 L50 15 L66 19 L82 24 L94 27" stroke="#38bdf8" stroke-width="2"/>
+          </svg>
+        </div>
+      </a>
+
+      <a class="t-card" href="/tanhaek-map/">
+        <div>
+          <div class="t-head">
+            <span class="t-code">KR-SOC · 지도</span>
+            <span class="mint" style="font-size:12px; font-weight:700;">AUTO 10:15</span>
+          </div>
+          <h2>전국 학교 시국선언 지도</h2>
+          <p>전국 대학·중고교 대법원 탄핵소추 관련 시국선언·대자보 실시간 지도.</p>
+        </div>
+        <div class="spark">
+          <div>
+            <div style="font-size:11px; color:#64748b;">업데이트 주기</div>
+            <div style="font-family:monospace; font-weight:800; font-size:15px;">매일 10:15</div>
+          </div>
+          <span class="cyan" style="font-size:13px; font-weight:700;">지도 진입 →</span>
+        </div>
+      </a>
+    </main>
+  </div>
+</body>
+</html>

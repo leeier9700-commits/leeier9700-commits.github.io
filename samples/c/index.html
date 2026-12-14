@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>샘플 C: 아이폰 위젯형 — 대한민국 현황판</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f2f2f7;
+      color: #1c1c1e;
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    .ios-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+    }
+    .ios-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ff3b30;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .ios-head h1 {
+      margin: 2px 0 0;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .pill-tag {
+      background: #ffffff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #636366;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      .span-4, .span-3, .span-2 { grid-column: span 2 !important; }
+    }
+    .tile {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.045);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease;
+    }
+    .tile:hover { transform: scale(1.015); }
+    .span-3 { grid-column: span 3; }
+    .span-2 { grid-column: span 2; }
+    .span-4 { grid-column: span 4; }
+    .cal-tile {
+      background: linear-gradient(145deg, #007aff, #0051d5);
+      color: #ffffff;
+    }
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .app-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: #f2f2f7;
+    }
+    .cal-tile .app-ico { background: rgba(255,255,255,0.2); }
+    .tile h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .tile p { margin: 0; font-size: 13px; color: #636366; line-height: 1.45; }
+    .cal-tile p { color: rgba(255,255,255,0.85); }
+    .big-stat {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-top: 12px;
+    }
+    .mini-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f2f2f7;
+      color: #3a3a3c;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="ios-head">
+      <div>
+        <div class="ios-date">12월 14일 월요일 · KPAN24</div>
+        <h1>대한민국 현황판</h1>
+      </div>
+      <span class="pill-tag">샘플 C · 아이폰 위젯형</span>
+    </header>
+
+    <main class="bento">
+      <a class="tile span-3 cal-tile" href="/real-estate/">
+        <div>
+          <div class="tile-top">
+            <div class="app-ico">🏢</div>
+            <span class="mini-chip" style="background:rgba(255,255,255,0.2); color:#fff;">오늘 추가</span>
+          </div>
+          <h2>부동산 · 경매 지표</h2>
+          <p>서울 매매 -0.05% · 수도권 전세 +0.12% · 전국 미분양 67,412호</p>
+        </div>
+        <div class="big-stat">낙찰가율 83.3%</div>
+      </a>
+
+      <a class="tile span-3" href="/self-employed/">
+        <div>
+          <div class="tile-top">
+            <div class="app-ico" style="background:#ffe5e7;">📊</div>
+            <span class="mini-chip">경제 · 자영업</span>
+          </div>
+          <h2>대한민국 자영업자 현황판</h2>
+          <p>자영업자 총 573.7만 명 · 10년 창업/폐업 주식 그래프</p>
+        </div>
+        <div class="big-stat" style="color:#ff3b30;">하루 -834곳</div>
+      </a>
+
+      <a class="tile span-4" href="/tanhaek-map/">
+        <div>
+          <div class="tile-top">
+            <div class="app-ico" style="background:#e5f1ff;">🗺️</div>
+            <span class="mini-chip" style="color:#007aff;">매일 10:15 자동 갱신</span>
+          </div>
+          <h2>전국 학교 시국선언 지도</h2>
+          <p>전국 대학교·고등학교·중학교 대법원 탄핵소추 관련 시국선언 및 대자보 현황</p>
+        </div>
+        <div style="margin-top:14px; font-size:13.5px; font-weight:700; color:#007aff;">지도 바로 열기 →</div>
+      </a>
+
+      <div class="tile span-2" style="background:#eef2ff;">
+        <div>
+          <div class="tile-top">
+            <div class="app-ico" style="background:#fff;">🗓️</div>
+            <span class="mini-chip">예정</span>
+          </div>
+          <h2>12/16 추가</h2>
+          <p>환율 · 금시세 · 기준금리</p>
+        </div>
+        <div style="margin-top:12px; font-size:12.5px; font-weight:700; color:#4f46e5;">D-2</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

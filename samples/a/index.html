@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>샘플 A: 경제 매거진형 — 대한민국 현황판</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f8f7f4;
+      color: #111827;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    .ticker {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 8px 16px;
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-family: ui-monospace, monospace;
+    }
+    .ticker b { color: #fff; }
+    .ticker .up { color: #fb7185; }
+    .ticker .dn { color: #38bdf8; }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+    .masthead {
+      border-bottom: 3px solid #111827;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .masthead .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #1d4ed8;
+      text-transform: uppercase;
+    }
+    .masthead h1 {
+      margin: 2px 0 0;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .masthead .meta {
+      font-size: 12.5px;
+      color: #4b5563;
+      text-align: right;
+    }
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 720px) { .lead-grid { grid-template-columns: 1fr; } }
+    .lead-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .lead-card:hover { border-color: #111827; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      background: #111827;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .lead-card h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .lead-card p { margin: 0 0 16px; color: #4b5563; font-size: 14px; }
+    .big-num {
+      font-family: ui-monospace, monospace;
+      font-size: 30px;
+      font-weight: 900;
+      color: #1d4ed8;
+    }
+    .brief-list {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      padding: 18px 20px;
+    }
+    .brief-list h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 800;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+    .brief-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e5e7eb;
+      text-decoration: none;
+      color: inherit;
+      font-size: 14px;
+    }
+    .brief-item:last-child { border-bottom: none; }
+    .brief-item b { font-family: ui-monospace, monospace; }
+    .sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin: 26px 0 12px;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 6px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: #1d4ed8; }
+    .card .cat { font-size: 11.5px; font-weight: 700; color: #1d4ed8; }
+    .card h4 { margin: 6px 0; font-size: 18px; font-weight: 800; }
+    .card p { margin: 0 0 12px; font-size: 13px; color: #6b7280; }
+    .card .foot { font-size: 12px; font-weight: 700; color: #111827; }
+  </style>
+</head>
+<body>
+  <div class="ticker">
+    <span><b>자영업자</b> 573.7만 <span class="dn">▼ 일평균 -834</span></span>
+    <span><b>서울매매</b> <span class="dn">-0.05%</span></span>
+    <span><b>수도권전세</b> <span class="up">+0.12%</span></span>
+    <span><b>경매낙찰가율</b> 83.3%</span>
+    <span><b>미분양</b> 67,412호</span>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div>
+        <div class="kicker">K-PAN 24 · DATA BRIEFING</div>
+        <h1>대한민국 현황판</h1>
+      </div>
+      <div class="meta">
+        <div>2026년 12월 14일 월요일</div>
+        <div>kpan24.com · 샘플 A (경제 매거진형)</div>
+      </div>
+    </header>
+
+    <section class="lead-grid">
+      <a class="lead-card" href="/real-estate/">
+        <div>
+          <span class="tag">TODAY'S FOCUS · 부동산·경매</span>
+          <h2>수도권 경매 낙찰가율 83.3%, 서울 매매 2주 연속 하락</h2>
+          <p>서울 아파트 매매가(-0.05%)가 조정을 받는 가운데 전세가(+0.10%)는 오름세를 이어가고 있습니다. 전국 미분양은 67,412호입니다.</p>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+          <div>
+            <div style="font-size:11px; color:#6b7280;">수도권 경매 낙찰가율</div>
+            <div class="big-num">83.3%</div>
+          </div>
+          <span style="font-size:13px; font-weight:800;">리포트 보기 →</span>
+        </div>
+      </a>
+
+      <div class="brief-list">
+        <h3>오늘의 핵심 숫자 브리핑</h3>
+        <a class="brief-item" href="/self-employed/">
+          <span>📊 자영업자 하루 폐업 / 오픈</span>
+          <b>3,448 / 2,613</b>
+        </a>
+        <a class="brief-item" href="/real-estate/">
+          <span>🏢 서울 주간 매매 / 전세</span>
+          <b>-0.05% / +0.10%</b>
+        </a>
+        <a class="brief-item" href="/real-estate/">
+          <span>🏗️ 전국 준공 후 악성 미분양</span>
+          <b>27,545호</b>
+        </a>
+        <a class="brief-item" href="/tanhaek-map/">
+          <span>🗺️ 전국 학교 시국선언 지도</span>
+          <b>매일 10:15 갱신</b>
+        </a>
+      </div>
+    </section>
+
+    <div class="sec-title">운영 중인 현황판 (3)</div>
+    <section class="cards">
+      <a class="card" href="/self-employed/">
+        <div class="cat">ECONOMY · 자영업</div>
+        <h4>대한민국 자영업자 현황판</h4>
+        <p>10년 창업·폐업 주식형 그래프와 업종별 폐업률</p>
+        <div class="foot">열어보기 →</div>
+      </a>
+      <a class="card" href="/real-estate/">
+        <div class="cat">REAL ESTATE · 경매</div>
+        <h4>부동산 · 경매 지표</h4>
+        <p>주간 매매·전세 추이, 미분양, 법원경매 낙찰가율</p>
+        <div class="foot">열어보기 →</div>
+      </a>
+      <a class="card" href="/tanhaek-map/">
+        <div class="cat">SOCIETY · 지도</div>
+        <h4>전국 학교 시국선언 지도</h4>
+        <p>전국 대학·중고교 대자보·시국선언 현황 지도</p>
+        <div class="foot">열어보기 →</div>
+      </a>
+    </section>
+  </div>
+</body>
+</html>
