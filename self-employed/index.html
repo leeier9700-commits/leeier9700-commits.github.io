@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대한민국 자영업자 현황판</title>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface-sub: #ebe7de;
+    --ink: #16181d;
+    --ink-sub: #5c616c;
+    --line: rgba(22, 24, 29, 0.10);
+    --red: #d93829;
+    --red-bg: rgba(217, 56, 41, 0.09);
+    --green: #0e8a55;
+    --green-bg: rgba(14, 138, 85, 0.09);
+    --amber: #b86e00;
+    --amber-bg: rgba(184, 110, 0, 0.10);
+    --accent: #1d4ed8;
+    --shadow: 0 2px 10px rgba(22, 24, 29, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116;
+      --surface: #171b22;
+      --surface-sub: #202631;
+      --ink: #f1f3f5;
+      --ink-sub: #9aa3b2;
+      --line: rgba(255, 255, 255, 0.09);
+      --red: #ff6b5b;
+      --red-bg: rgba(255, 107, 91, 0.14);
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.13);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.13);
+      --accent: #60a5fa;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .header-title {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.15;
+  }
+  .header-sub {
+    font-size: 12px;
+    color: var(--ink-sub);
+    margin-top: 4px;
+  }
+  .badge-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--surface-sub);
+    color: var(--ink-sub);
+    white-space: nowrap;
+  }
+
+  /* Period Toggle */
+  .seg-wrap {
+    display: flex;
+    gap: 6px;
+    background: var(--surface-sub);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .seg-btn {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--ink-sub);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .card-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Hero Total */
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pill-switch {
+    display: inline-flex;
+    background: var(--surface-sub);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .pill-switch button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-sub);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pill-switch button.active {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .hero-num {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: clamp(32px, 7vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 10px 0 4px;
+    line-height: 1.1;
+  }
+  .hero-unit {
+    font-size: 18px;
+    font-weight: 700;
+    margin-left: 4px;
+  }
+  .hero-meta {
+    font-size: 13px;
+    color: var(--ink-sub);
+  }
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12px;
+  }
+  .hero-split-item strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    margin-top: 2px;
+    color: var(--ink);
+  }
+
+  /* Daily Two-Column */
+  .daily-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 460px) {
+    .daily-grid { grid-template-columns: 1fr; }
+  }
+  .stat-card {
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card.close-card {
+    background: var(--red-bg);
+    border-color: rgba(217, 56, 41, 0.22);
+  }
+  .stat-card.open-card {
+    background: var(--green-bg);
+    border-color: rgba(14, 138, 85, 0.22);
+  }
+  .stat-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .close-card .stat-kicker { color: var(--red); }
+  .open-card .stat-kicker { color: var(--green); }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .close-card .dot { background: var(--red); }
+  .open-card .dot { background: var(--green); }
+
+  .stat-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 6px 0 2px;
+    line-height: 1.1;
+  }
+  .stat-big span {
+    font-size: 15px;
+    font-weight: 700;
+    margin-left: 2px;
+  }
+  .stat-sub {
+    font-size: 12px;
+    color: var(--ink-sub);
+  }
+  .stat-live {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--ink-sub);
+  }
+  .stat-live strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* Net Balance Banner */
+  .net-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .net-banner.neg {
+    background: var(--red-bg);
+    color: var(--red);
+    border: 1px solid rgba(217, 56, 41, 0.22);
+  }
+  .net-banner.pos {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid rgba(14, 138, 85, 0.22);
+  }
+  .net-ratio {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  /* Desktop 2-col layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .main-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+    }
+  }
+
+  /* Stock-style Chart */
+  .chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .chart-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .ticker-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-sub);
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .ticker-cell .tk-label {
+    font-size: 10px;
+    color: var(--ink-sub);
+    font-weight: 600;
+  }
+  .ticker-cell .tk-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+  .ticker-cell .tk-chg {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .legend {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--ink-sub);
+    margin-bottom: 6px;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .legend i {
+    width: 10px;
+    height: 3px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .stock-svg-wrap {
+    width: 100%;
+    position: relative;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .stock-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .bars-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .bars-wrap {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(26px, 1fr));
+    gap: 6px;
+    align-items: end;
+    height: 165px;
+    padding-top: 18px;
+    min-width: 310px;
+  }
+  .year-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    cursor: pointer;
+    padding: 4px 2px;
+    border-radius: 8px;
+    transition: background 0.12s;
+  }
+  .year-col.selected {
+    background: var(--surface-sub);
+  }
+  .bar-pair {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 120px;
+    width: 100%;
+    justify-content: center;
+  }
+  .bar {
+    width: 42%;
+    max-width: 12px;
+    border-radius: 3px 3px 0 0;
+    transition: height 0.25s ease;
+  }
+  .bar.open { background: var(--green); }
+  .bar.close { background: var(--red); }
+  .year-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-sub);
+    margin-top: 5px;
+  }
+  .year-col.selected .year-lbl {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .year-chips {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 6px 0 2px;
+    margin-top: 4px;
+  }
+  .year-chip {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-sub);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .year-chip.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Sector list */
+  .sector-row {
+    margin-bottom: 10px;
+  }
+  .sector-row:last-child { margin-bottom: 0; }
+  .sector-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .sector-top strong {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .track {
+    height: 8px;
+    background: var(--surface-sub);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--red);
+  }
+  .fill.mid { background: var(--amber); }
+  .fill.low { background: var(--ink-sub); }
+
+  /* Facts Grid */
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .fact-box {
+    background: var(--surface-sub);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .fact-box .k {
+    font-size: 11px;
+    color: var(--ink-sub);
+  }
+  .fact-box .v {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* Source & Footer */
+  .note-list {
+    margin: 8px 0 0;
+    padding-left: 16px;
+    font-size: 12px;
+    color: var(--ink-sub);
+  }
+  .note-list li { margin-bottom: 4px; }
+
+  .action-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 16px;
+    border-radius: 12px;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div>
+      <a href="/" style="display:inline-block;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;margin-bottom:6px;">← 대한민국 현황판 홈</a>
+      <h1 class="header-title">대한민국 자영업자 현황판</h1>
+      <div class="header-sub">통계청·국세청·중기부 공식 발표 기준 (일평균 환산)</div>
+    </div>
+    <span class="badge-date">2026.09 / 상반기 최신</span>
+  </header>
+
+  <div class="seg-wrap" role="tablist">
+    <button class="seg-btn active" data-period="2026h1">2026년 상반기 (최신)</button>
+    <button class="seg-btn" data-period="2025">2025년 연간 확정</button>
+  </div>
+
+  <!-- Hero Total -->
+  <section class="card">
+    <div class="hero-top">
+      <div class="card-label">전체 자영업자·가동사업자 총수</div>
+      <div class="pill-switch" id="totalSwitch">
+        <button class="active" data-total="person">사람 기준</button>
+        <button data-total="biz">사업자등록 기준</button>
+      </div>
+    </div>
+    <div class="hero-num" id="heroNum">573.7<span class="hero-unit">만 명</span></div>
+    <div class="hero-meta" id="heroMeta">통계청 경제활동인구조사 · 2026년 9월 기준</div>
+    <div class="hero-split" id="heroSplit">
+      <div class="hero-split-item">고용원 있는 자영업자<strong>145.7만 명</strong></div>
+      <div class="hero-split-item">나홀로(1인) 자영업자<strong>428.0만 명</strong></div>
+    </div>
+  </section>
+
+  <!-- Daily Open / Close -->
+  <section class="daily-grid">
+    <div class="stat-card close-card">
+      <div class="stat-kicker"><i class="dot"></i>하루 평균 폐업</div>
+      <div class="stat-big" id="dailyClose">3,448<span>곳</span></div>
+      <div class="stat-sub" id="dailyCloseSub">상반기 62.4만 건 ÷ 181일 · 시간당 약 144곳</div>
+      <div class="stat-live">
+        <span>오늘 0시 이후 추정 누적</span>
+        <strong id="liveClose">-</strong>
+      </div>
+    </div>
+
+    <div class="stat-card open-card">
+      <div class="stat-kicker"><i class="dot"></i>하루 평균 신규 오픈</div>
+      <div class="stat-big" id="dailyOpen">2,613<span>곳</span></div>
+      <div class="stat-sub" id="dailyOpenSub">상반기 47.3만 건 ÷ 181일 · 시간당 약 109곳</div>
+      <div class="stat-live">
+        <span>오늘 0시 이후 추정 누적</span>
+        <strong id="liveOpen">-</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="net-banner neg" id="netBanner">
+    <span id="netText">하루 평균 <strong>834곳 순감소</strong> (여는 곳보다 닫는 곳이 많음)</span>
+    <span class="net-ratio" id="netRatio">폐업 = 신규의 1.32배</span>
+  </div>
+
+  <div class="main-grid">
+    <!-- Left: Stock-style & Bar Trend Chart -->
+    <section class="card" style="min-width:0;">
+      <div class="chart-header">
+        <h2 class="chart-title">하루 평균 오픈·폐업 추이 (2016~2026)</h2>
+        <div class="pill-switch" id="chartModeSwitch">
+          <button class="active" data-mode="stock">주식 그래프</button>
+          <button data-mode="bar">막대</button>
+        </div>
+      </div>
+
+      <!-- Stock Ticker Strip -->
+      <div class="ticker-strip" id="tickerStrip"></div>
+
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>하루 오픈</span>
+        <span><i style="background:var(--red)"></i>하루 폐업</span>
+        <span><i style="background:var(--accent)"></i>순증감</span>
+      </div>
+
+      <div id="stockContainer" class="stock-svg-wrap">
+        <svg id="stockSvg" class="stock-svg" viewBox="0 0 420 190"></svg>
+      </div>
+
+      <div id="barContainer" class="bars-scroll" style="display:none;">
+        <div class="bars-wrap" id="barsWrap"></div>
+      </div>
+
+      <div class="year-chips" id="yearChips"></div>
+    </section>
+
+    <!-- Right: Sector & Reality -->
+    <div>
+      <section class="card">
+        <div class="card-label" style="margin-bottom:10px;">
+          <span>업종별 폐업률 (2025 국세청·중기부)</span>
+          <span>전체 8.64%</span>
+        </div>
+        <div class="sector-row">
+          <div class="sector-top"><span>통신판매업 (온라인)</span><strong>18.30%</strong></div>
+          <div class="track"><div class="fill" style="width:91.5%"></div></div>
+        </div>
+        <div class="sector-row">
+          <div class="sector-top"><span>소매업</span><strong>15.40%</strong></div>
+          <div class="track"><div class="fill" style="width:77%"></div></div>
+        </div>
+        <div class="sector-row">
+          <div class="sector-top"><span>음식업</span><strong>15.14%</strong></div>
+          <div class="track"><div class="fill" style="width:75.7%"></div></div>
+        </div>
+        <div class="sector-row">
+          <div class="sector-top"><span>소상공인 6대 업종 평균</span><strong>11.08%</strong></div>
+          <div class="track"><div class="fill mid" style="width:55.4%"></div></div>
+        </div>
+        <div class="sector-row">
+          <div class="sector-top"><span>개인사업자 전체</span><strong>9.06%</strong></div>
+          <div class="track"><div class="fill mid" style="width:45.3%"></div></div>
+        </div>
+        <div class="sector-row">
+          <div class="sector-top"><span>도매업</span><strong>7.25%</strong></div>
+          <div class="track"><div class="fill low" style="width:36.3%"></div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-label">폐업 현장의 속사정 (2026 중기부 실태조사)</div>
+        <div class="facts-grid">
+          <div class="fact-box">
+            <div class="k">1순위 폐업 사유</div>
+            <div class="v">사업부진 50.4%</div>
+          </div>
+          <div class="fact-box">
+            <div class="k">5년 이상 버티다 폐업</div>
+            <div class="v">32.5% (역대 최다)</div>
+          </div>
+          <div class="fact-box">
+            <div class="k">평균 폐업 비용</div>
+            <div class="v">1,286만 원</div>
+          </div>
+          <div class="fact-box">
+            <div class="k">자영업 대출 연체율</div>
+            <div class="v">2.04% (취약 12.7%)</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Source Notes -->
+  <section class="card">
+    <div class="card-label">통계 기준 안내</div>
+    <ul class="note-list">
+      <li><strong>실시간 집계가 아닌 공식 통계 일평균 환산치</strong>입니다. 국세청·통계청은 월간/연간 단위로만 발표합니다.</li>
+      <li><strong>사람 기준 (573.7만 명)</strong>: 통계청 경제활동인구조사(2026.9) 기준, 1인·고용주 포함 실제 자영업자 수입니다.</li>
+      <li><strong>사업자등록 기준 (1,046.4만 개)</strong>: 국세청 가동사업자(2026.9) 기준이며 법인·부동산임대 사업자도 포함됩니다.</li>
+      <li><strong>2026년 상반기</strong>: 폐업 62.4만 건(+14.7%, 반기 역대 최대), 신규 47.3만 건으로 폐업이 신규를 역전했습니다.</li>
+    </ul>
+    <a class="action-btn" href="/">← 대한민국 현황판 홈으로</a>
+  </section>
+</div>
+
+<script>
+const PERIOD_DATA = {
+  "2026h1": {
+    closeDaily: 3448,
+    openDaily: 2613,
+    closeSub: "2026 상반기 62.4만 건 ÷ 181일 · 시간당 약 144곳",
+    openSub: "2026 상반기 47.3만 건 ÷ 181일 · 시간당 약 109곳",
+    ratio: "1.32배",
+    isNeg: true,
+    netMsg: "하루 평균 <strong>834곳 순감소</strong> (여는 곳보다 닫는 곳이 많음)"
+  },
+  "2025": {
+    closeDaily: 2673,
+    openDaily: 3201,
+    closeSub: "2025 연간 97.6만 건 ÷ 365일 · 시간당 약 111곳",
+    openSub: "2025 연간 116.8만 건 ÷ 365일 · 시간당 약 133곳",
+    ratio: "0.84배",
+    isNeg: false,
+    netMsg: "하루 평균 <strong>528곳 순증가</strong> (폐업률 8.64%)"
+  }
+};
+
+const TOTAL_DATA = {
+  person: {
+    num: "573.7",
+    unit: "만 명",
+    meta: "통계청 경제활동인구조사 · 2026년 9월 기준 (전체 취업자의 약 19.5%)",
+    leftLabel: "고용원 있는 자영업자",
+    leftVal: "145.7만 명",
+    rightLabel: "나홀로(1인) 자영업자",
+    rightVal: "428.0만 명"
+  },
+  biz: {
+    num: "1,046.4",
+    unit: "만 개",
+    meta: "국세청 국세통계포털(TASIS) · 2026년 9월 말 가동사업자 (10,463,666개)",
+    leftLabel: "개인사업자 (약 86.6%)",
+    leftVal: "약 906만 개",
+    rightLabel: "법인사업자 (약 13.4%)",
+    rightVal: "약 140만 개"
+  }
+};
+
+const YEARLY = [
+  { y: "'16", full: "2016년", open: 1226443, close: 909202, days: 366 },
+  { y: "'17", full: "2017년", open: 1284589, close: 908076, days: 365 },
+  { y: "'18", full: "2018년", open: 1372895, close: 900551, days: 365 },
+  { y: "'19", full: "2019년", open: 1316360, close: 922159, days: 365 },
+  { y: "'20", full: "2020년", open: 1519284, close: 895379, days: 366 },
+  { y: "'21", full: "2021년", open: 1457425, close: 885173, days: 365 },
+  { y: "'22", full: "2022년", open: 1351702, close: 867292, days: 365 },
+  { y: "'23", full: "2023년", open: 1275569, close: 986487, days: 365 },
+  { y: "'24", full: "2024년", open: 1217660, close: 1008282, days: 366 },
+  { y: "'25", full: "2025년", open: 1168273, close: 975681, days: 365 },
+  { y: "'26상", full: "2026 상반기", open: 473000, close: 624000, days: 181 }
+];
+
+let curPeriod = "2026h1";
+let curTotal = "person";
+let chartMode = "stock";
+let selYearIdx = YEARLY.length - 1;
+
+function fmt(n) {
+  return Math.round(n).toLocaleString("ko-KR");
+}
+
+function pctStr(cur, prev) {
+  if (prev === null) return "기준";
+  const p = ((cur - prev) / prev) * 100;
+  const sign = p >= 0 ? "▲ +" : "▼ ";
+  return `${sign}${Math.abs(p).toFixed(1)}%`;
+}
+
+function renderPeriod() {
+  const d = PERIOD_DATA[curPeriod];
+  document.getElementById("dailyClose").innerHTML = `${fmt(d.closeDaily)}<span>곳</span>`;
+  document.getElementById("dailyOpen").innerHTML = `${fmt(d.openDaily)}<span>곳</span>`;
+  document.getElementById("dailyCloseSub").textContent = d.closeSub;
+  document.getElementById("dailyOpenSub").textContent = d.openSub;
+
+  const banner = document.getElementById("netBanner");
+  banner.className = "net-banner " + (d.isNeg ? "neg" : "pos");
+  document.getElementById("netText").innerHTML = d.netMsg;
+  document.getElementById("netRatio").textContent = `폐업 = 신규의 ${d.ratio}`;
+  updateLiveTicker();
+}
+
+function renderTotal() {
+  const t = TOTAL_DATA[curTotal];
+  document.getElementById("heroNum").innerHTML = `${t.num}<span class="hero-unit">${t.unit}</span>`;
+  document.getElementById("heroMeta").textContent = t.meta;
+  document.getElementById("heroSplit").innerHTML = `
+    <div class="hero-split-item">${t.leftLabel}<strong>${t.leftVal}</strong></div>
+    <div class="hero-split-item">${t.rightLabel}<strong>${t.rightVal}</strong></div>
+  `;
+}
+
+function updateLiveTicker() {
+  const d = PERIOD_DATA[curPeriod];
+  const now = new Date();
+  const secToday = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  const frac = secToday / 86400;
+  document.getElementById("liveClose").textContent = `약 ${fmt(d.closeDaily * frac)}곳`;
+  document.getElementById("liveOpen").textContent = `약 ${fmt(d.openDaily * frac)}곳`;
+}
+
+function renderTickerStrip() {
+  const cur = YEARLY[selYearIdx];
+  const prev = selYearIdx > 0 ? YEARLY[selYearIdx - 1] : null;
+  const oD = cur.open / cur.days;
+  const cD = cur.close / cur.days;
+  const netD = oD - cD;
+  const poD = prev ? prev.open / prev.days : null;
+  const pcD = prev ? prev.close / prev.days : null;
+
+  document.getElementById("tickerStrip").innerHTML = `
+    <div class="ticker-cell">
+      <div class="tk-label">${cur.full} 일 오픈</div>
+      <div class="tk-val" style="color:var(--green)">${fmt(oD)}곳</div>
+      <div class="tk-chg" style="color:var(--green)">${pctStr(oD, poD)}</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="tk-label">${cur.full} 일 폐업</div>
+      <div class="tk-val" style="color:var(--red)">${fmt(cD)}곳</div>
+      <div class="tk-chg" style="color:var(--red)">${pctStr(cD, pcD)}</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="tk-label">일 순증감</div>
+      <div class="tk-val" style="color:${netD >= 0 ? 'var(--green)' : 'var(--red)'}">${netD >= 0 ? '+' : ''}${fmt(netD)}곳</div>
+      <div class="tk-chg" style="color:var(--ink-sub)">폐업/신규 ${((cD / oD) * 100).toFixed(1)}%</div>
+    </div>
+  `;
+}
+
+function renderStockSvg() {
+  const svg = document.getElementById("stockSvg");
+  const W = 420, H = 190;
+  const padL = 36, padR = 12, padT = 14, padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const minV = 1800, maxV = 4500;
+
+  const pts = YEARLY.map((item, i) => {
+    const x = padL + (i / (YEARLY.length - 1)) * plotW;
+    const oD = item.open / item.days;
+    const cD = item.close / item.days;
+    const yO = padT + (1 - (oD - minV) / (maxV - minV)) * plotH;
+    const yC = padT + (1 - (cD - minV) / (maxV - minV)) * plotH;
+    return { x, yO, yC, oD, cD, y: item.y };
+  });
+
+  const openPath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.yO.toFixed(1)}`).join(" ");
+  const closePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.yC.toFixed(1)}`).join(" ");
+  const openArea = `${openPath} L${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+  const closeArea = `${closePath} L${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+  const gridVals = [2000, 2800, 3600, 4400];
+  let gridHtml = gridVals.map(v => {
+    const gy = padT + (1 - (v - minV) / (maxV - minV)) * plotH;
+    return `
+      <line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="var(--line)" stroke-dasharray="3,3" />
+      <text x="${padL - 5}" y="${(gy + 3).toFixed(1)}" text-anchor="end" font-size="9" font-family="JetBrains Mono, monospace" fill="var(--ink-sub)">${(v / 1000).toFixed(1)}k</text>
+    `;
+  }).join("");
+
+  const xLabels = pts.map((p, i) => `
+    <text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9" font-family="JetBrains Mono, monospace" font-weight="${i === selYearIdx ? '700' : '400'}" fill="${i === selYearIdx ? 'var(--ink)' : 'var(--ink-sub)'}">${p.y}</text>
+  `).join("");
+
+  const selP = pts[selYearIdx];
+  const hitCols = pts.map((p, i) => {
+    const bw = plotW / (YEARLY.length - 1);
+    return `<rect x="${(p.x - bw / 2).toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${plotH + 20}" fill="transparent" style="cursor:pointer" data-idx="${i}" />`;
+  }).join("");
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="gOpen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--green)" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="var(--green)" stop-opacity="0.01"/>
+      </linearGradient>
+      <linearGradient id="gClose" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--red)" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="var(--red)" stop-opacity="0.01"/>
+      </linearGradient>
+    </defs>
+    ${gridHtml}
+    <path d="${openArea}" fill="url(#gOpen)"/>
+    <path d="${closeArea}" fill="url(#gClose)"/>
+    <path d="${openPath}" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${closePath}" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="${selP.x.toFixed(1)}" y1="${padT}" x2="${selP.x.toFixed(1)}" y2="${padT + plotH}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+    <circle cx="${selP.x.toFixed(1)}" cy="${selP.yO.toFixed(1)}" r="4.5" fill="var(--surface)" stroke="var(--green)" stroke-width="2.5"/>
+    <circle cx="${selP.x.toFixed(1)}" cy="${selP.yC.toFixed(1)}" r="4.5" fill="var(--surface)" stroke="var(--red)" stroke-width="2.5"/>
+    ${xLabels}
+    ${hitCols}
+  `;
+
+  svg.querySelectorAll("rect[data-idx]").forEach(r => {
+    r.addEventListener("click", () => {
+      selYearIdx = Number(r.dataset.idx);
+      renderChartAll();
+    });
+  });
+}
+
+function renderBars() {
+  const maxDaily = 4300;
+  const wrap = document.getElementById("barsWrap");
+  wrap.innerHTML = "";
+  YEARLY.forEach((item, idx) => {
+    const oDaily = Math.round(item.open / item.days);
+    const cDaily = Math.round(item.close / item.days);
+    const oH = Math.max(8, Math.round((oDaily / maxDaily) * 100));
+    const cH = Math.max(8, Math.round((cDaily / maxDaily) * 100));
+
+    const col = document.createElement("div");
+    col.className = "year-col" + (idx === selYearIdx ? " selected" : "");
+    col.innerHTML = `
+      <div class="bar-pair">
+        <div class="bar open" style="height:${oH}%"></div>
+        <div class="bar close" style="height:${cH}%"></div>
+      </div>
+      <div class="year-lbl">${item.y}</div>
+    `;
+    col.addEventListener("click", () => {
+      selYearIdx = idx;
+      renderChartAll();
+    });
+    wrap.appendChild(col);
+  });
+}
+
+function renderYearChips() {
+  const chips = document.getElementById("yearChips");
+  chips.innerHTML = YEARLY.map((item, idx) =>
+    `<button class="year-chip${idx === selYearIdx ? ' active' : ''}" data-idx="${idx}">${item.y}</button>`
+  ).join("");
+  chips.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      selYearIdx = Number(b.dataset.idx);
+      renderChartAll();
+    });
+  });
+}
+
+function renderChartAll() {
+  renderTickerStrip();
+  renderStockSvg();
+  renderBars();
+  renderYearChips();
+  document.getElementById("stockContainer").style.display = chartMode === "stock" ? "block" : "none";
+  document.getElementById("barContainer").style.display = chartMode === "bar" ? "block" : "none";
+}
+
+document.querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curPeriod = btn.dataset.period;
+    renderPeriod();
+  });
+});
+
+document.querySelectorAll("#totalSwitch button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#totalSwitch button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curTotal = btn.dataset.total;
+    renderTotal();
+  });
+});
+
+document.querySelectorAll("#chartModeSwitch button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#chartModeSwitch button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    chartMode = btn.dataset.mode;
+    renderChartAll();
+  });
+});
+
+renderTotal();
+renderPeriod();
+renderChartAll();
+setInterval(updateLiveTicker, 3000);
+</script>
+</body>
+</html>
