@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>대한민국 부동산 · 경매 지표 — 대한민국 현황판</title>
+  <meta name="description" content="한국부동산원 주간 아파트 매매·전세 변동률, 국토교통부 전국·수도권 미분양, 지지옥션 수도권 아파트 경매 낙찰가율·낙찰률 현황판">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="대한민국 부동산 · 경매 지표">
+  <meta property="og:description" content="수도권 아파트 매매·전세 지수, 미분양, 경매 낙찰가율 한눈에 보기">
+  <meta property="og:url" content="https://kpan24.com/real-estate/">
+  <link rel="canonical" href="https://kpan24.com/real-estate/">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: rgba(255, 255, 255, 0.90);
+      --surface-solid: #ffffff;
+      --surface-sub: #eef1f7;
+      --ink: #0f172a;
+      --ink-sub: #64748b;
+      --line: rgba(15, 23, 42, 0.08);
+      --accent: #2563eb;
+      --green: #059669;
+      --red: #e11d48;
+      --amber: #d97706;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --glow: radial-gradient(600px circle at 15% 0%, rgba(37, 99, 235, 0.11), transparent 60%),
+              radial-gradient(500px circle at 85% 10%, rgba(225, 29, 72, 0.08), transparent 55%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #090d16;
+        --surface: rgba(20, 27, 42, 0.82);
+        --surface-solid: #141b2a;
+        --surface-sub: #1c2538;
+        --ink: #f8fafc;
+        --ink-sub: #94a3b8;
+        --line: rgba(255, 255, 255, 0.09);
+        --accent: #60a5fa;
+        --green: #34d399;
+        --red: #fb7185;
+        --amber: #fbbf24;
+        --shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.55);
+        --glow: radial-gradient(650px circle at 15% 0%, rgba(59, 130, 246, 0.20), transparent 60%),
+                radial-gradient(550px circle at 85% 10%, rgba(251, 113, 133, 0.12), transparent 55%);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image: var(--glow);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .home-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      font-size: 12px;
+      color: var(--ink-sub);
+      font-weight: 600;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    header p {
+      margin: 8px 0 0;
+      color: var(--ink-sub);
+      font-size: 14.5px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .kpi .label {
+      font-size: 12px;
+      color: var(--ink-sub);
+      font-weight: 600;
+    }
+    .kpi .value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 25px;
+      font-weight: 800;
+      margin-top: 6px;
+      letter-spacing: -0.02em;
+    }
+    .kpi .sub {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .panel-sub {
+      font-size: 12px;
+      color: var(--ink-sub);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg.trend {
+      width: 100%;
+      min-width: 540px;
+      height: 220px;
+      display: block;
+    }
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    th {
+      font-size: 12px;
+      color: var(--ink-sub);
+      font-weight: 700;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+    }
+    .up { color: var(--red); }
+    .down { color: var(--accent); }
+    .flat { color: var(--ink-sub); }
+
+    .bar-row {
+      margin-bottom: 11px;
+    }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-sub);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="home-btn" href="/">← 대한민국 현황판 홈</a>
+      <span class="badge">기준: 2026년 12월 2주 · 10월 주택통계</span>
+    </div>
+
+    <header>
+      <h1>🏢 부동산 · 경매 지표</h1>
+      <p>수도권 아파트 매매·전세 흐름, 전국·수도권 미분양 물량, 그리고 법원경매 낙찰가율을 한 화면에서 확인합니다.</p>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="label">서울 아파트 주간 매매 (12월 1주)</div>
+        <div class="value down">-0.05%</div>
+        <div class="sub">2주 연속 하락 · 올해 누적 +9.09%</div>
+      </div>
+      <div class="kpi">
+        <div class="label">수도권 아파트 주간 전세 (12월 1주)</div>
+        <div class="value up">+0.12%</div>
+        <div class="sub">서울 +0.10% · 경기 +0.15% · 인천 +0.09%</div>
+      </div>
+      <div class="kpi">
+        <div class="label">전국 미분양 주택 (10월 말)</div>
+        <div class="value">67,412호</div>
+        <div class="sub">전월 대비 +2.2% · 악성 미분양 27,545호</div>
+      </div>
+      <div class="kpi">
+        <div class="label">수도권 경매 낙찰가율 (12월 2주)</div>
+        <div class="value" style="color:var(--amber)">83.3%</div>
+        <div class="sub">연중 최저 · 낙찰률 40.1% · 평균 6.0명</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>📈 전국 아파트 주간 매매 · 전세 변동률 추이</h2>
+        <span class="panel-sub">한국부동산원 (2026년 10월 2주 ~ 12월 1주, 전주 대비 %)</span>
+      </div>
+      <div class="chart-wrap">
+        <svg class="trend" viewBox="0 0 640 220" aria-label="주간 매매 전세 변동률 추이 그래프">
+          <!-- Grid -->
+          <line x1="48" y1="30" x2="615" y2="30" stroke="currentColor" stroke-opacity="0.08"/>
+          <line x1="48" y1="75" x2="615" y2="75" stroke="currentColor" stroke-opacity="0.08"/>
+          <line x1="48" y1="120" x2="615" y2="120" stroke="currentColor" stroke-opacity="0.08"/>
+          <line x1="48" y1="165" x2="615" y2="165" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="4 3"/>
+
+          <!-- Y labels: +0.15% at 30, +0.10% at 75, +0.05% at 120, 0.00% at 165 -->
+          <text x="6" y="34" font-size="11" fill="#94a3b8">+0.15%</text>
+          <text x="6" y="79" font-size="11" fill="#94a3b8">+0.10%</text>
+          <text x="6" y="124" font-size="11" fill="#94a3b8">+0.05%</text>
+          <text x="6" y="169" font-size="11" fill="#94a3b8">0.00%</text>
+
+          <!-- 전세 (0.11, 0.11, 0.10, 0.10, 0.10, 0.08, 0.09, 0.07, 0.07) -->
+          <!-- x: 70, 135, 200, 265, 330, 395, 460, 525, 590 -->
+          <!-- y = 165 - (val / 0.05) * 45 -->
+          <path d="M70 66 L135 66 L200 75 L265 75 L330 75 L395 93 L460 84 L525 102 L590 102"
+                fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 매매 (0.10, 0.08, 0.07, 0.07, 0.07, 0.06, 0.05, 0.03, 0.02) -->
+          <path d="M70 75 L135 93 L200 102 L265 102 L330 102 L395 111 L460 120 L525 138 L590 147"
+                fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Points 전세 -->
+          <circle cx="70" cy="66" r="4" fill="#e11d48"/><circle cx="135" cy="66" r="4" fill="#e11d48"/>
+          <circle cx="200" cy="75" r="4" fill="#e11d48"/><circle cx="265" cy="75" r="4" fill="#e11d48"/>
+          <circle cx="330" cy="75" r="4" fill="#e11d48"/><circle cx="395" cy="93" r="4" fill="#e11d48"/>
+          <circle cx="460" cy="84" r="4" fill="#e11d48"/><circle cx="525" cy="102" r="4" fill="#e11d48"/>
+          <circle cx="590" cy="102" r="5" fill="#e11d48"/>
+
+          <!-- Points 매매 -->
+          <circle cx="70" cy="75" r="4" fill="#2563eb"/><circle cx="135" cy="93" r="4" fill="#2563eb"/>
+          <circle cx="200" cy="102" r="4" fill="#2563eb"/><circle cx="265" cy="102" r="4" fill="#2563eb"/>
+          <circle cx="330" cy="102" r="4" fill="#2563eb"/><circle cx="395" cy="111" r="4" fill="#2563eb"/>
+          <circle cx="460" cy="120" r="4" fill="#2563eb"/><circle cx="525" cy="138" r="4" fill="#2563eb"/>
+          <circle cx="590" cy="147" r="5" fill="#2563eb"/>
+
+          <!-- X Labels -->
+          <text x="54" y="195" font-size="11" fill="#94a3b8">10.2주</text>
+          <text x="119" y="195" font-size="11" fill="#94a3b8">10.3주</text>
+          <text x="184" y="195" font-size="11" fill="#94a3b8">10.4주</text>
+          <text x="249" y="195" font-size="11" fill="#94a3b8">11.1주</text>
+          <text x="314" y="195" font-size="11" fill="#94a3b8">11.2주</text>
+          <text x="379" y="195" font-size="11" fill="#94a3b8">11.3주</text>
+          <text x="444" y="195" font-size="11" fill="#94a3b8">11.4주</text>
+          <text x="509" y="195" font-size="11" fill="#94a3b8">11.5주</text>
+          <text x="574" y="195" font-size="11" fill="#94a3b8" font-weight="700">12.1주</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#2563eb"></i> 전국 매매 (+0.02%)</span>
+        <span><i class="dot" style="background:#e11d48"></i> 전국 전세 (+0.07%)</span>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🏙️ 권역 · 서울 주요 구 주간 동향</h2>
+          <span class="panel-sub">2026-12-07 기준</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>지역</th><th class="num">매매</th><th class="num">전세</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>전국</td><td class="num up">+0.02%</td><td class="num up">+0.07%</td></tr>
+            <tr><td>수도권</td><td class="num up">+0.04%</td><td class="num up">+0.12%</td></tr>
+            <tr><td>서울 전체</td><td class="num down">-0.05%</td><td class="num up">+0.10%</td></tr>
+            <tr><td>경기</td><td class="num up">+0.10%</td><td class="num up">+0.15%</td></tr>
+            <tr><td>인천</td><td class="num down">-0.02%</td><td class="num up">+0.09%</td></tr>
+            <tr><td>지방</td><td class="num down">-0.01%</td><td class="num up">+0.02%</td></tr>
+            <tr><td>서울 송파구</td><td class="num down">-0.58%</td><td class="num flat">-</td></tr>
+            <tr><td>서울 강남구</td><td class="num down">-0.38%</td><td class="num flat">-</td></tr>
+            <tr><td>서울 노원구</td><td class="num up">+0.20%</td><td class="num flat">-</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🔨 수도권 아파트 경매 지표</h2>
+          <span class="panel-sub">지지옥션 (2026년 12월 2주, 12/7~11)</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>지역</th><th class="num">낙찰가율</th><th class="num">낙찰률</th><th class="num">응찰자</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>수도권 전체</td><td class="num">83.3%</td><td class="num">40.1%</td><td class="num">6.0명</td></tr>
+            <tr><td>서울</td><td class="num">83.1%</td><td class="num">36.7%</td><td class="num">5.1명</td></tr>
+            <tr><td>경기</td><td class="num">86.5%</td><td class="num">41.6%</td><td class="num">5.8명</td></tr>
+            <tr><td>인천</td><td class="num">76.0%</td><td class="num">38.9%</td><td class="num">7.1명</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:14px; font-size:12.5px; color:var(--ink-sub); line-height:1.55;">
+          • 12월 2주 수도권 낙찰가율(83.3%)·서울 낙찰가율(83.1%) 모두 <strong>올해 최저치</strong>를 기록했습니다.<br>
+          • 11월 전국 아파트 경매 진행건수는 <strong>4,736건</strong>(전월比 +23%)으로 올해 최대였고, 서울 11월 월간 낙찰가율은 94.4%였습니다.
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>🏗️ 전국 · 수도권 미분양 주택 현황</h2>
+        <span class="panel-sub">국토교통부 주택통계 (2026년 10월 말 기준)</span>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>지방 전체 (50,222호 · 전월比 +4.9%)</span><span>악성 22,868호</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:74.5%; background:var(--red);"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>경기 (13,001호 · 전월比 -5.8%)</span><span>악성 2,753호</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:19.3%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>충남 (11,307호 · 전월比 +22.8%)</span><span>악성 2,615호</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:16.8%; background:var(--amber);"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>인천 (3,393호 · 전월比 +4.1%)</span><span>악성 1,413호</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:5.0%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>서울 (796호 · 전월比 -20.1%)</span><span>악성 511호</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:1.2%; background:var(--green);"></div></div>
+      </div>
+      <div style="font-size:12.5px; color:var(--ink-sub); margin-top:10px;">
+        • 수도권 전체 미분양은 <strong>17,190호</strong>(-4.8%)로 줄었지만, 경기 준공 후(악성) 미분양은 2,753호(+15.8%)로 늘었습니다.
+      </div>
+    </section>
+
+    <footer>
+      <span>출처: 한국부동산원 R-ONE · 국토교통부 · 지지옥션</span>
+      <span>대한민국 현황판 · kpan24.com</span>
+    </footer>
+  </div>
+</body>
+</html>
