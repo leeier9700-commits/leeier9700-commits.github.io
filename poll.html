@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>정치 여론조사 현황 — 대한민국 현황판</title>
+<meta name="description" content="대통령 국정수행 긍정평가와 여당·야당 정당 지지도, 주요 여론조사 기관별 최신 결과를 한눈에 확인하세요.">
+<style>
+  :root{--bg:#f5f5f7;--ink:#1d1d1f;--sub:#6e6e73;--link:#0066cc;--line:rgba(0,0,0,.08);--blue:#004ea2;--red:#e61e2b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",sans-serif;line-height:1.47}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 80px}
+  a{color:var(--link);text-decoration:none}
+  h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.03em;margin:8px 0 6px}
+  .lead{color:var(--sub);font-size:17px;margin:0 0 28px}
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:32px}
+  .sum{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .sum .k{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em}
+  .sum .n{font-size:40px;font-weight:900;letter-spacing:-.03em;margin:6px 0 2px}
+  .sum .d{font-size:13.5px;color:var(--sub)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .card h2{margin:0 0 2px;font-size:20px;letter-spacing:-.02em}
+  .meta{font-size:12.5px;color:var(--sub);margin-bottom:14px}
+  .row{margin:10px 0}
+  .row .lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:4px}
+  .bar{height:10px;border-radius:5px;background:#eee;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:5px}
+  .pos{background:#0071e3}.neg{background:#d70015}.dp{background:var(--blue)}.ppp{background:var(--red)}.etc{background:#86868b}
+  .chg{font-size:12px;color:var(--sub);font-weight:500}
+  .src{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap}
+  .note{margin-top:28px;font-size:13px;color:var(--sub)}
+  footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="/">‹ 대한민국 현황판</a>
+  <h1>정치 여론조사 현황</h1>
+  <p class="lead">대통령 국정수행 평가와 정당 지지도, 주요 조사기관 최신 발표 (2026년 12월 15일 기준)</p>
+
+  <section class="summary">
+    <div class="sum"><div class="k">대통령 긍정평가 (기관별 범위)</div><div class="n">33.2~43%</div><div class="d">리얼미터 33.2% · 갤럽 35% · 여론조사꽃 41.6% · NBS 43%</div></div>
+    <div class="sum"><div class="k">더불어민주당 (여당)</div><div class="n" style="color:var(--blue)">31.5~37.2%</div><div class="d">전화면접 조사에서 우세</div></div>
+    <div class="sum"><div class="k">국민의힘 (야당)</div><div class="n" style="color:var(--red)">26~46.0%</div><div class="d">ARS 조사에서 우세</div></div>
+  </section>
+
+  <main class="cards">
+    <article class="card">
+      <h2>한국갤럽</h2>
+      <div class="meta">12월 11일 발표 · 12월 8~10일 조사 · 1,003명 · 전화면접</div>
+      <div class="row"><div class="lab"><span>대통령 긍정</span><span>35% <span class="chg">-5%p</span></span></div><div class="bar"><i class="pos" style="width:35%"></i></div></div>
+      <div class="row"><div class="lab"><span>대통령 부정</span><span>54%</span></div><div class="bar"><i class="neg" style="width:54%"></i></div></div>
+      <div class="row"><div class="lab"><span>더불어민주당</span><span>34%</span></div><div class="bar"><i class="dp" style="width:34%"></i></div></div>
+      <div class="row"><div class="lab"><span>국민의힘</span><span>30%</span></div><div class="bar"><i class="ppp" style="width:30%"></i></div></div>
+      <div class="row"><div class="lab"><span>조국혁신당 4% · 무당층 29%</span></div></div>
+      <div class="src"><a href="https://www.gallup.co.kr/" target="_blank" rel="noopener">한국갤럽 공식 홈페이지 ↗</a></div>
+    </article>
+
+    <article class="card">
+      <h2>리얼미터</h2>
+      <div class="meta">12월 14일 발표 · 12월 7~11일 조사 · 2,515명 · ARS</div>
+      <div class="row"><div class="lab"><span>대통령 긍정</span><span>33.2% <span class="chg">-2.1%p</span></span></div><div class="bar"><i class="pos" style="width:33.2%"></i></div></div>
+      <div class="row"><div class="lab"><span>대통령 부정</span><span>64.3%</span></div><div class="bar"><i class="neg" style="width:64.3%"></i></div></div>
+      <div class="row"><div class="lab"><span>국민의힘</span><span>45.0%</span></div><div class="bar"><i class="ppp" style="width:45%"></i></div></div>
+      <div class="row"><div class="lab"><span>더불어민주당</span><span>31.5%</span></div><div class="bar"><i class="dp" style="width:31.5%"></i></div></div>
+      <div class="row"><div class="lab"><span>조국혁신당 6.5%</span></div></div>
+      <div class="src"><a href="http://www.realmeter.net/" target="_blank" rel="noopener">리얼미터 공식 홈페이지 ↗</a></div>
+    </article>
+
+    <article class="card">
+      <h2>NBS 전국지표조사</h2>
+      <div class="meta">12월 10일 발표 · 12월 7~9일 조사 · 1,001명 · 전화면접</div>
+      <div class="row"><div class="lab"><span>대통령 긍정</span><span>43% <span class="chg">직전과 동일</span></span></div><div class="bar"><i class="pos" style="width:43%"></i></div></div>
+      <div class="row"><div class="lab"><span>대통령 부정</span><span>48%</span></div><div class="bar"><i class="neg" style="width:48%"></i></div></div>
+      <div class="row"><div class="lab"><span>더불어민주당</span><span>35%</span></div><div class="bar"><i class="dp" style="width:35%"></i></div></div>
+      <div class="row"><div class="lab"><span>국민의힘</span><span>26%</span></div><div class="bar"><i class="ppp" style="width:26%"></i></div></div>
+      <div class="row"><div class="lab"><span>태도유보 33%</span></div></div>
+      <div class="src"><a href="http://nbsurvey.kr/" target="_blank" rel="noopener">전국지표조사 공식 홈페이지 ↗</a></div>
+    </article>
+
+    <article class="card">
+      <h2>여론조사꽃 (전화면접)</h2>
+      <div class="meta">12월 14일 발표 · 12월 11~12일 조사 · 1,008명 · 전화면접</div>
+      <div class="row"><div class="lab"><span>대통령 긍정</span><span>41.6% <span class="chg">-1.9%p</span></span></div><div class="bar"><i class="pos" style="width:41.6%"></i></div></div>
+      <div class="row"><div class="lab"><span>대통령 부정</span><span>57.9%</span></div><div class="bar"><i class="neg" style="width:57.9%"></i></div></div>
+      <div class="row"><div class="lab"><span>더불어민주당</span><span>37.2%</span></div><div class="bar"><i class="dp" style="width:37.2%"></i></div></div>
+      <div class="row"><div class="lab"><span>국민의힘</span><span>37.0%</span></div><div class="bar"><i class="ppp" style="width:37%"></i></div></div>
+      <div class="src"><a href="https://www.flowerresearch.com/" target="_blank" rel="noopener">여론조사꽃 공식 홈페이지 ↗</a></div>
+    </article>
+
+    <article class="card">
+      <h2>여론조사꽃 (ARS)</h2>
+      <div class="meta">12월 14일 발표 · 12월 11~12일 조사 · 1,006명 · ARS</div>
+      <div class="row"><div class="lab"><span>대통령 긍정</span><span>36.3% <span class="chg">-1.6%p</span></span></div><div class="bar"><i class="pos" style="width:36.3%"></i></div></div>
+      <div class="row"><div class="lab"><span>대통령 부정</span><span>62.6%</span></div><div class="bar"><i class="neg" style="width:62.6%"></i></div></div>
+      <div class="row"><div class="lab"><span>국민의힘</span><span>46.0%</span></div><div class="bar"><i class="ppp" style="width:46%"></i></div></div>
+      <div class="row"><div class="lab"><span>더불어민주당</span><span>37.0%</span></div><div class="bar"><i class="dp" style="width:37%"></i></div></div>
+      <div class="src"><a href="https://www.flowerresearch.com/" target="_blank" rel="noopener">여론조사꽃 공식 홈페이지 ↗</a></div>
+    </article>
+  </main>
+
+  <p class="note">조사 방식(전화면접/ARS)에 따라 수치가 다르게 나옵니다. 자세한 조사 개요는 각 기관 홈페이지와 중앙선거여론조사심의위원회(<a href="http://www.nesdc.go.kr/" target="_blank" rel="noopener">nesdc.go.kr</a>)에서 확인하세요.</p>
+
+  <footer>
+    <span>Copyright © 2026 kpan24.com. All rights reserved.</span>
+    <span><a href="/">대한민국 현황판</a></span>
+  </footer>
+</div>
+</body>
+</html>
