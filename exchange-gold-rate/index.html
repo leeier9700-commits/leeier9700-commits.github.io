@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>환율 · 금시세 · 기준금리 — 대한민국 현황판</title>
+<meta name="description" content="원/달러 환율과 국내 금 1돈 시세, 한국은행 기준금리와 COFIX·주택담보대출 금리 흐름을 한 화면에서 확인합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="환율 · 금시세 · 기준금리 — 대한민국 현황판">
+<meta property="og:description" content="원/달러 환율과 국내 금 1돈 시세, 한국은행 기준금리와 COFIX·주택담보대출 금리 흐름을 한 화면에서 확인합니다.">
+<meta property="og:url" content="https://kpan24.com/exchange-gold-rate/">
+<link rel="canonical" href="https://kpan24.com/exchange-gold-rate/">
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73;
+    --line:rgba(0,0,0,.08); --link:#0066cc;
+    --up:#d70015; --down:#0066cc; --green:#0e8a55; --amber:#b25e00;
+    --chip:#f0f0f2; --shadow:0 8px 24px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#a1a1a6;
+      --line:rgba(255,255,255,.14); --link:#2997ff;
+      --up:#ff6961; --down:#64d2ff; --green:#30d158; --amber:#ffd60a;
+      --chip:#2c2c2e; --shadow:0 8px 24px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Pretendard","Apple SD Gothic Neo",sans-serif;
+    line-height:1.47;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:30px 20px 90px}
+  a{color:var(--link);text-decoration:none}
+  .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .home-btn{font-size:13.5px;font-weight:600}
+  .badge{font-size:12px;font-weight:600;color:var(--sub);background:var(--chip);
+    padding:5px 11px;border-radius:999px;white-space:nowrap}
+  h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.1}
+  .lead{color:var(--sub);font-size:16.5px;margin:0 0 26px;max-width:760px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:14px;margin-bottom:26px}
+  .kpi{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+  .kpi .value{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(26px,3.4vw,32px);
+    font-weight:800;letter-spacing:-.03em;margin:8px 0 3px;line-height:1.1}
+  .kpi .value small{font-family:inherit;font-size:15px;font-weight:700;margin-left:2px}
+  .kpi .sub{font-size:12.5px;color:var(--sub);line-height:1.4}
+  .panel{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+  .panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+  .panel-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .panel-sub{font-size:12.5px;color:var(--sub)}
+  .chart-wrap{width:100%;overflow-x:auto}
+  svg.chart{width:100%;min-width:520px;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;font-weight:600;margin-top:10px;color:var(--sub)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{font-size:12px;color:var(--sub);font-weight:700}
+  td.num,th.num{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+  tr:last-child td{border-bottom:0}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--sub)}
+  .row{margin:11px 0}
+  .row .lab{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600;margin-bottom:5px}
+  .row .lab .v{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+  .bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:5px}
+  /* diverging bars */
+  .diverge{display:grid;grid-template-columns:1fr 2px 1fr;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+  .diverge .dl{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+  .diverge .axis{background:var(--line);align-self:stretch}
+  .diverge .dr{display:flex;align-items:center;gap:6px}
+  .diverge .blk{height:12px;border-radius:4px}
+  .diverge .nm{font-weight:600}
+  .diverge .pc{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;white-space:nowrap}
+  .fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:4px}
+  .fact div{background:var(--chip);border-radius:14px;padding:12px 14px}
+  .fact .k{font-size:11.5px;color:var(--sub);font-weight:600}
+  .fact .v{font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+  .fact .v.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  ul.notes{margin:6px 0 0;padding-left:18px;font-size:12.8px;color:var(--sub);line-height:1.6}
+  ul.notes li{margin-bottom:5px}
+  ul.notes strong{color:var(--ink)}
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+  .back-btn{display:inline-block;margin-top:18px;background:var(--ink);color:var(--card);
+    font-size:14px;font-weight:700;padding:12px 20px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home-btn" href="/">← 대한민국 현황판 홈</a>
+    <span class="badge">기준: 2026-12-15 (장 마감)</span>
+  </div>
+
+  <h1>환율 · 금시세 · 기준금리</h1>
+  <p class="lead">원/달러 환율과 금 1돈 시세, 한국은행 기준금리와 시중 대출금리까지 — 돈의 값이 어떻게 움직이는지 한 화면에 모았습니다.</p>
+
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="label">원/달러 환율 (12월 15일 종가)</div>
+      <div class="value">1,344.40<small>원</small></div>
+      <div class="sub"><span class="up">▲ 22.10원 (+1.67%)</span> · 외국인 주식 2조 8,028억원 순매도<br>연중 최저 1,314.40원(12.7) · 최고 1,555.80원(7.2)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">국내 금 1돈 (3.75g, 살 때)</div>
+      <div class="value">701,000<small>원</small></div>
+      <div class="sub"><span class="up">▲ 10,000원 (+1.45%)</span> · 12월 15일 14:29 고시<br>팔 때 605,000원 · 국제 금 3,686.51달러/온스</div>
+    </div>
+    <div class="kpi">
+      <div class="label">한국은행 기준금리</div>
+      <div class="value" style="color:var(--amber)">3.25<small>%</small></div>
+      <div class="sub">2026년 11월 26일 인상 · 2년 만의 최고<br>올해 7·8·11월 세 차례 인상 (2.50% → 3.25%)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">COFIX 신규취급액 (11월)</div>
+      <div class="value">3.74<small>%</small></div>
+      <div class="sub"><span class="up">▲ 0.12%p</span> · 3개월 연속 상승, 2년 11개월 만 최고<br>주담대 변동금리 4.97~6.37% (KB국민, 12/16부터)</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>💵 원/달러 환율 — 2026년 월평균과 12월 15일 종가</h2>
+      <span class="panel-sub">한국은행 ECOS 매매기준율 월평균 · 12월은 15일 종가</span>
+    </div>
+    <div class="chart-wrap"><svg class="chart" viewBox="0 0 720 320" role="img">
+<line x1="62" y1="280.0" x2="694" y2="280.0" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="284.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">1,300</text>
+<line x1="62" y1="230.4" x2="694" y2="230.4" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="234.4" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">1,350</text>
+<line x1="62" y1="180.8" x2="694" y2="180.8" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="184.8" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">1,400</text>
+<line x1="62" y1="131.2" x2="694" y2="131.2" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="135.2" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">1,450</text>
+<line x1="62" y1="81.5" x2="694" y2="81.5" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="85.5" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">1,500</text>
+<line x1="62" y1="31.9" x2="694" y2="31.9" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="35.9" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">1,550</text>
+<text x="62.0" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">1월</text>
+<text x="176.9" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">3월</text>
+<text x="291.8" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">5월</text>
+<text x="406.7" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">7월</text>
+<text x="521.6" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">9월</text>
+<text x="636.5" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">11월</text>
+<text x="694.0" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.85" font-weight="700">12.15</text>
+<path d="M62.0,124.7 L119.5,131.8 L176.9,94.8 L234.4,94.1 L291.8,91.4 L349.3,54.4 L406.7,84.1 L464.2,174.5 L521.6,221.5 L579.1,242.6 L636.5,239.7 L694.0,235.9 L694.0,280.0 L62.0,280.0 Z" fill="var(--link)" fill-opacity="0.10"/>
+<path d="M62.0,124.7 L119.5,131.8 L176.9,94.8 L234.4,94.1 L291.8,91.4 L349.3,54.4 L406.7,84.1 L464.2,174.5 L521.6,221.5 L579.1,242.6 L636.5,239.7 L694.0,235.9" fill="none" stroke="var(--link)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62.0" cy="124.7" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="119.5" cy="131.8" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="176.9" cy="94.8" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="234.4" cy="94.1" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="291.8" cy="91.4" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="349.3" cy="54.4" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="406.7" cy="84.1" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="464.2" cy="174.5" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="521.6" cy="221.5" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="579.1" cy="242.6" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="636.5" cy="239.7" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="694.0" cy="235.9" r="4.5" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<text x="694.0" y="223.9" text-anchor="end" font-size="12" font-weight="700" font-family="ui-monospace,monospace" fill="var(--link)">1,344.40원</text>
+</svg></div>
+    <div class="legend"><span><i class="dot" style="background:var(--link)"></i>원/달러 환율</span></div>
+    <div class="fact" style="margin-top:16px;">
+      <div><div class="k">연중 최고 (7월 2일)</div><div class="v mono">1,555.80원</div></div>
+      <div><div class="k">연중 최저 (12월 7일)</div><div class="v mono">1,314.40원</div></div>
+      <div><div class="k">11월 월평균</div><div class="v mono">1,340.60원</div></div>
+      <div><div class="k">6월 월평균 대비</div><div class="v mono down">-186.70원</div></div>
+    </div>
+    <ul class="notes">
+      <li>환율은 6월 1,527.30원까지 치솟은 뒤 반도체 수출 네고(달러 매도)와 외국인 자금 유입으로 8~10월 빠르게 내렸고, 11월부터 다시 1,340원대에 머물고 있습니다.</li>
+      <li>12월 15일에는 미국 연준의 추가 긴축 전망에 따른 달러 강세와 외국인 국내주식 순매도(2조 8,028억원)가 겹쳐 하루 만에 22.10원 급등했습니다.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>🥇 국내 금 1돈(3.75g) 시세 — 최근 7고시일</h2>
+      <span class="panel-sub">한국금거래소 고시가 · 살 때는 부가세 포함</span>
+    </div>
+    <div class="chart-wrap"><svg class="chart" viewBox="0 0 720 320" role="img">
+<line x1="62" y1="237.0" x2="694" y2="237.0" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="241.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">60만</text>
+<line x1="62" y1="151.0" x2="694" y2="151.0" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="155.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">65만</text>
+<line x1="62" y1="65.0" x2="694" y2="65.0" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="69.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">70만</text>
+<text x="62.0" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">12.8</text>
+<text x="167.3" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">12.9</text>
+<text x="272.7" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">12.10</text>
+<text x="378.0" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">12.11</text>
+<text x="483.3" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">12.12</text>
+<text x="588.7" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">12.14</text>
+<text x="694.0" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.85" font-weight="700">12.15</text>
+<path d="M62.0,53.0 L167.3,59.8 L272.7,47.8 L378.0,83.9 L483.3,66.7 L588.7,80.5 L694.0,63.3 L694.0,280.0 L62.0,280.0 Z" fill="var(--up)" fill-opacity="0.10"/>
+<path d="M62.0,53.0 L167.3,59.8 L272.7,47.8 L378.0,83.9 L483.3,66.7 L588.7,80.5 L694.0,63.3" fill="none" stroke="var(--up)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62.0" cy="53.0" r="3" fill="var(--card)" stroke="var(--up)" stroke-width="2.2"/>
+<circle cx="167.3" cy="59.8" r="3" fill="var(--card)" stroke="var(--up)" stroke-width="2.2"/>
+<circle cx="272.7" cy="47.8" r="3" fill="var(--card)" stroke="var(--up)" stroke-width="2.2"/>
+<circle cx="378.0" cy="83.9" r="3" fill="var(--card)" stroke="var(--up)" stroke-width="2.2"/>
+<circle cx="483.3" cy="66.7" r="3" fill="var(--card)" stroke="var(--up)" stroke-width="2.2"/>
+<circle cx="588.7" cy="80.5" r="3" fill="var(--card)" stroke="var(--up)" stroke-width="2.2"/>
+<circle cx="694.0" cy="63.3" r="4.5" fill="var(--card)" stroke="var(--up)" stroke-width="2.2"/>
+<text x="694.0" y="51.3" text-anchor="end" font-size="12" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">701,000원</text>
+<path d="M62.0,219.8 L167.3,221.5 L272.7,216.4 L378.0,237.0 L483.3,219.8 L588.7,237.0 L694.0,228.4" fill="none" stroke="var(--sub)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62.0" cy="219.8" r="3" fill="var(--card)" stroke="var(--sub)" stroke-width="2.2"/>
+<circle cx="167.3" cy="221.5" r="3" fill="var(--card)" stroke="var(--sub)" stroke-width="2.2"/>
+<circle cx="272.7" cy="216.4" r="3" fill="var(--card)" stroke="var(--sub)" stroke-width="2.2"/>
+<circle cx="378.0" cy="237.0" r="3" fill="var(--card)" stroke="var(--sub)" stroke-width="2.2"/>
+<circle cx="483.3" cy="219.8" r="3" fill="var(--card)" stroke="var(--sub)" stroke-width="2.2"/>
+<circle cx="588.7" cy="237.0" r="3" fill="var(--card)" stroke="var(--sub)" stroke-width="2.2"/>
+<circle cx="694.0" cy="228.4" r="4.5" fill="var(--card)" stroke="var(--sub)" stroke-width="2.2"/>
+<text x="694.0" y="248.4" text-anchor="end" font-size="12" font-weight="700" font-family="ui-monospace,monospace" fill="var(--sub)">605,000원</text>
+</svg></div>
+    <div class="legend"><span><i class="dot" style="background:var(--up)"></i>살 때 (부가세 포함)</span><span><i class="dot" style="background:var(--sub)"></i>팔 때</span></div>
+    <div class="two-col" style="margin-top:18px;">
+      <div>
+        <table>
+          <thead><tr><th>품목</th><th class="num">살 때</th><th class="num">팔 때</th></tr></thead>
+          <tbody>
+            <tr><td>순금 24K (1돈)</td><td class="num up">701,000</td><td class="num">605,000</td></tr>
+            <tr><td>18K (1돈)</td><td class="num flat">제품별</td><td class="num">444,700</td></tr>
+            <tr><td>14K (1돈)</td><td class="num flat">제품별</td><td class="num">344,900</td></tr>
+            <tr><td>은 (1돈)</td><td class="num">7,660</td><td class="num">6,550</td></tr>
+            <tr><td>백금 (1돈)</td><td class="num up">246,000</td><td class="num">199,000</td></tr>
+          </tbody>
+        </table>
+        <div class="panel-sub" style="margin-top:8px;">2026년 12월 15일 14:29 고시 기준 · 단위 원/3.75g</div>
+      </div>
+      <div>
+        <div class="fact">
+          <div><div class="k">살 때·팔 때 차이</div><div class="v mono">96,000원</div></div>
+          <div><div class="k">팔 때가 살 때보다</div><div class="v mono">13.7% 낮음</div></div>
+          <div><div class="k">11월 16일 대비</div><div class="v mono down">-27,000원</div></div>
+          <div><div class="k">12월 16일 오전 기준가</div><div class="v mono">598,650원</div></div>
+        </div>
+        <ul class="notes">
+          <li>금값은 12월 10일 710,000원까지 올랐다가 11일 689,000원으로 내린 뒤 700,000원 안팎에서 등락하고 있습니다.</li>
+          <li>12월 16일 오전 8시 30분 한국금거래소 기준가는 1g당 159,640원(3.75g 598,650원)으로 전일보다 35원 내렸습니다.</li>
+          <li>같은 기간 원/달러가 오르면 원화 표시 금값도 함께 밀려 올라가므로, 환율과 같이 보셔야 합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>🏦 기준금리와 시중 대출금리 — 2026년 흐름</h2>
+      <span class="panel-sub">한국은행 기준금리 · 은행연합회 COFIX(신규취급액)</span>
+    </div>
+    <div class="chart-wrap"><svg class="chart" viewBox="0 0 720 320" role="img">
+<line x1="62" y1="262.8" x2="694" y2="262.8" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="266.8" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">2.5%</text>
+<line x1="62" y1="176.8" x2="694" y2="176.8" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="180.8" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">3.0%</text>
+<line x1="62" y1="90.8" x2="694" y2="90.8" stroke="currentColor" stroke-opacity="0.10"/>
+<text x="54" y="94.8" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">3.5%</text>
+<text x="62.0" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">1월</text>
+<text x="188.4" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">3월</text>
+<text x="314.8" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">5월</text>
+<text x="441.2" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">7월</text>
+<text x="567.6" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.5" font-weight="400">9월</text>
+<text x="694.0" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.85" font-weight="700">11월</text>
+<path d="M62.0,216.4 L125.2,207.8 L188.4,209.5 L251.6,195.7 L314.8,194.0 L378.0,168.2 L441.2,145.8 L504.4,145.8 L567.6,102.8 L630.8,70.2 L694.0,49.5 L694.0,280.0 L62.0,280.0 Z" fill="var(--link)" fill-opacity="0.10"/>
+<path d="M62.0,216.4 L125.2,207.8 L188.4,209.5 L251.6,195.7 L314.8,194.0 L378.0,168.2 L441.2,145.8 L504.4,145.8 L567.6,102.8 L630.8,70.2 L694.0,49.5" fill="none" stroke="var(--link)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62.0" cy="216.4" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="125.2" cy="207.8" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="188.4" cy="209.5" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="251.6" cy="195.7" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="314.8" cy="194.0" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="378.0" cy="168.2" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="441.2" cy="145.8" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="504.4" cy="145.8" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="567.6" cy="102.8" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="630.8" cy="70.2" r="3" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<circle cx="694.0" cy="49.5" r="4.5" fill="var(--card)" stroke="var(--link)" stroke-width="2.2"/>
+<text x="694.0" y="37.5" text-anchor="end" font-size="12" font-weight="700" font-family="ui-monospace,monospace" fill="var(--link)">3.74%</text>
+<path d="M62.0,262.8 L125.2,262.8 L188.4,262.8 L251.6,262.8 L314.8,262.8 L378.0,262.8 L441.2,219.8 L504.4,176.8 L567.6,176.8 L630.8,176.8 L694.0,133.8" fill="none" stroke="var(--amber)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62.0" cy="262.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="125.2" cy="262.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="188.4" cy="262.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="251.6" cy="262.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="314.8" cy="262.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="378.0" cy="262.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="441.2" cy="219.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="504.4" cy="176.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="567.6" cy="176.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="630.8" cy="176.8" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<circle cx="694.0" cy="133.8" r="4.5" fill="var(--card)" stroke="var(--amber)" stroke-width="2.2"/>
+<text x="694.0" y="153.8" text-anchor="end" font-size="12" font-weight="700" font-family="ui-monospace,monospace" fill="var(--amber)">3.25%</text>
+</svg></div>
+    <div class="legend"><span><i class="dot" style="background:var(--link)"></i>COFIX 신규취급액</span><span><i class="dot" style="background:var(--amber)"></i>한국은행 기준금리</span></div>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <div class="panel-head"><h2>📉 기준금리 결정 이력</h2><span class="panel-sub">한국은행</span></div>
+      <table>
+        <thead><tr><th>변경일</th><th class="num">기준금리</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>2026.11.26</td><td class="num up">3.25%</td><td>+0.25%p · 5명 찬성, 2명 동결 소수의견</td></tr>
+          <tr><td>2026.08.27</td><td class="num up">3.00%</td><td>+0.25%p · 6명 찬성, 1명 반대</td></tr>
+          <tr><td>2026.07.16</td><td class="num up">2.75%</td><td>+0.25%p · 3년 6개월 만의 인상 전환</td></tr>
+          <tr><td>2025.05.29</td><td class="num down">2.50%</td><td>-0.25%p · 마지막 인하</td></tr>
+          <tr><td>2025.02.25</td><td class="num down">2.75%</td><td>-0.25%p</td></tr>
+          <tr><td>2024.11.28</td><td class="num down">3.00%</td><td>-0.25%p</td></tr>
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li>2026년 10월 22일 회의에서는 만장일치로 동결했고, 11월 26일 올해 마지막 회의에서 다시 올렸습니다.</li>
+        <li>금통위가 제시한 6개월 후 금리 전망(점도표) 중간값은 3.50%, 상단은 3.75%입니다.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>📊 지금 적용되는 금리</h2><span class="panel-sub">2026년 12월 15~16일 기준</span></div>
+      <table>
+        <thead><tr><th>구분</th><th class="num">금리</th><th class="num">전월 대비</th></tr></thead>
+        <tbody>
+          <tr><td>한국은행 기준금리</td><td class="num">3.25%</td><td class="num up">+0.25%p</td></tr>
+          <tr><td>COFIX 신규취급액</td><td class="num">3.74%</td><td class="num up">+0.12%p</td></tr>
+          <tr><td>COFIX 잔액</td><td class="num">3.38%</td><td class="num up">+0.12%p</td></tr>
+          <tr><td>COFIX 신잔액</td><td class="num">3.02%</td><td class="num up">+0.09%p</td></tr>
+          <tr><td>KB국민 주담대 변동(6개월)</td><td class="num">4.97~6.37%</td><td class="num up">+0.12%p</td></tr>
+          <tr><td>KB국민 전세자금 변동</td><td class="num">4.89~6.29%</td><td class="num up">+0.12%p</td></tr>
+          <tr><td>우리은행 주담대 변동(6개월)</td><td class="num">5.25~6.45%</td><td class="num up">+0.12%p</td></tr>
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li>기준금리가 0.25%p 오르면 주택담보대출 이자 부담은 연 1조 8천억원, 신용대출 등은 연 1조 5천억원 늘어나는 것으로 추산됩니다(1분기 기준).</li>
+        <li>은행들은 COFIX 공시 다음 날인 12월 16일부터 신규 변동형 주담대 금리에 인상분을 반영합니다.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><h2>📌 기준 안내</h2></div>
+    <ul class="notes">
+      <li><strong>환율</strong>: 서울외국환시장 주간거래(15:30) 종가, 월평균은 한국은행 경제통계시스템(ECOS) 매매기준율 월평균입니다. 12월 값은 15일 종가로 월평균이 아닙니다.</li>
+      <li><strong>금 시세</strong>: 한국금거래소 고시가(1돈=3.75g). 살 때 가격은 부가세 포함, 매장·제품 순도와 중량에 따라 실제 거래가는 달라질 수 있습니다.</li>
+      <li><strong>기준금리</strong>: 한국은행 금융통화위원회 결정(2026.11.26). 연 8회 회의로, 다음 결정은 2027년 1월 회의입니다.</li>
+      <li><strong>COFIX</strong>: 은행연합회가 매월 15일 공시하는 8개 은행 자금조달비용지수. 11월분은 12월 15일 공시되었습니다.</li>
+    </ul>
+  </section>
+
+
+  <footer>
+    <span>기준 시점·출처: 각 항목 표기 · 최종 확인 2026-12-16</span>
+    <span>대한민국 현황판 · kpan24.com</span>
+  </footer>
+  <a class="back-btn" href="/">← 대한민국 현황판 홈으로</a>
+</div>
+</body>
+</html>

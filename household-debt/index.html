@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>가계부채 · 연체율 — 대한민국 현황판</title>
+<meta name="description" content="가계신용 2,030.5조원, 은행 가계대출 1,208.6조원과 자영업자·가계 대출 연체율을 한 화면에서 확인합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가계부채 · 연체율 — 대한민국 현황판">
+<meta property="og:description" content="가계신용 2,030.5조원, 은행 가계대출 1,208.6조원과 자영업자·가계 대출 연체율을 한 화면에서 확인합니다.">
+<meta property="og:url" content="https://kpan24.com/household-debt/">
+<link rel="canonical" href="https://kpan24.com/household-debt/">
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73;
+    --line:rgba(0,0,0,.08); --link:#0066cc;
+    --up:#d70015; --down:#0066cc; --green:#0e8a55; --amber:#b25e00;
+    --chip:#f0f0f2; --shadow:0 8px 24px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#a1a1a6;
+      --line:rgba(255,255,255,.14); --link:#2997ff;
+      --up:#ff6961; --down:#64d2ff; --green:#30d158; --amber:#ffd60a;
+      --chip:#2c2c2e; --shadow:0 8px 24px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Pretendard","Apple SD Gothic Neo",sans-serif;
+    line-height:1.47;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:30px 20px 90px}
+  a{color:var(--link);text-decoration:none}
+  .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .home-btn{font-size:13.5px;font-weight:600}
+  .badge{font-size:12px;font-weight:600;color:var(--sub);background:var(--chip);
+    padding:5px 11px;border-radius:999px;white-space:nowrap}
+  h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.1}
+  .lead{color:var(--sub);font-size:16.5px;margin:0 0 26px;max-width:760px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:14px;margin-bottom:26px}
+  .kpi{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+  .kpi .value{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(26px,3.4vw,32px);
+    font-weight:800;letter-spacing:-.03em;margin:8px 0 3px;line-height:1.1}
+  .kpi .value small{font-family:inherit;font-size:15px;font-weight:700;margin-left:2px}
+  .kpi .sub{font-size:12.5px;color:var(--sub);line-height:1.4}
+  .panel{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+  .panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+  .panel-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .panel-sub{font-size:12.5px;color:var(--sub)}
+  .chart-wrap{width:100%;overflow-x:auto}
+  svg.chart{width:100%;min-width:520px;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;font-weight:600;margin-top:10px;color:var(--sub)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{font-size:12px;color:var(--sub);font-weight:700}
+  td.num,th.num{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+  tr:last-child td{border-bottom:0}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--sub)}
+  .row{margin:11px 0}
+  .row .lab{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600;margin-bottom:5px}
+  .row .lab .v{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+  .bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:5px}
+  /* diverging bars */
+  .diverge{display:grid;grid-template-columns:1fr 2px 1fr;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+  .diverge .dl{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+  .diverge .axis{background:var(--line);align-self:stretch}
+  .diverge .dr{display:flex;align-items:center;gap:6px}
+  .diverge .blk{height:12px;border-radius:4px}
+  .diverge .nm{font-weight:600}
+  .diverge .pc{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;white-space:nowrap}
+  .fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:4px}
+  .fact div{background:var(--chip);border-radius:14px;padding:12px 14px}
+  .fact .k{font-size:11.5px;color:var(--sub);font-weight:600}
+  .fact .v{font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+  .fact .v.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  ul.notes{margin:6px 0 0;padding-left:18px;font-size:12.8px;color:var(--sub);line-height:1.6}
+  ul.notes li{margin-bottom:5px}
+  ul.notes strong{color:var(--ink)}
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+  .back-btn{display:inline-block;margin-top:18px;background:var(--ink);color:var(--card);
+    font-size:14px;font-weight:700;padding:12px 20px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home-btn" href="/">← 대한민국 현황판 홈</a>
+    <span class="badge">기준: 2026년 11월 말 가계대출 · 9월 말 연체율</span>
+  </div>
+
+  <h1>가계부채 · 연체율</h1>
+  <p class="lead">가계빚은 다시 늘고, 갚지 못하는 사람도 늘고 있습니다. 총액과 연체율을 나란히 놓고 봅니다.</p>
+
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="label">가계신용 잔액 (2026년 3분기 말)</div>
+      <div class="value">2,030.5<small>조원</small></div>
+      <div class="sub"><span class="up">▲ 9.8조원</span> · 사상 최대, 2분기에 이어 경신<br>가계대출 1,896.8조 + 판매신용 133.7조</div>
+    </div>
+    <div class="kpi">
+      <div class="label">은행권 가계대출 (11월 말)</div>
+      <div class="value">1,208.6<small>조원</small></div>
+      <div class="sub"><span class="up">▲ 4.7조원</span> · 10월에 사상 첫 1,200조 돌파<br>주담대 962.3조 · 기타 245.4조</div>
+    </div>
+    <div class="kpi">
+      <div class="label">은행 원화대출 연체율 (9월 말)</div>
+      <div class="value">0.59<small>%</small></div>
+      <div class="sub">8월 말 0.69%에서 하락 · 1년 전보다 0.08%p 높아<br>2016년 9월(0.80%) 이후 9월 기준 최고</div>
+    </div>
+    <div class="kpi">
+      <div class="label">자영업자 대출 연체율 (2분기 말)</div>
+      <div class="value" style="color:var(--up)">1.99<small>%</small></div>
+      <div class="sub">취약 차주 12.71% · 비은행권 3.86%<br>2012~2026년 장기평균 1.60%를 웃돌아</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>💳 2026년 월별 전 금융권 가계대출 증감</h2>
+      <span class="panel-sub">금융위원회·금융감독원 「가계대출 동향」 · 단위 조원</span>
+    </div>
+    <div class="chart-wrap"><svg class="chart" viewBox="0 0 720 300" role="img">
+<line x1="62" y1="232.0" x2="700" y2="232.0" stroke="currentColor" stroke-opacity="0.1"/>
+<text x="54" y="236.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">-2</text>
+<line x1="62" y1="197.3" x2="700" y2="197.3" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="4 3"/>
+<text x="54" y="201.3" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">0</text>
+<line x1="62" y1="162.7" x2="700" y2="162.7" stroke="currentColor" stroke-opacity="0.1"/>
+<text x="54" y="166.7" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">+2</text>
+<line x1="62" y1="128.0" x2="700" y2="128.0" stroke="currentColor" stroke-opacity="0.1"/>
+<text x="54" y="132.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">+4</text>
+<line x1="62" y1="93.3" x2="700" y2="93.3" stroke="currentColor" stroke-opacity="0.1"/>
+<text x="54" y="97.3" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">+6</text>
+<line x1="62" y1="58.7" x2="700" y2="58.7" stroke="currentColor" stroke-opacity="0.1"/>
+<text x="54" y="62.7" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">+8</text>
+<line x1="62" y1="24.0" x2="700" y2="24.0" stroke="currentColor" stroke-opacity="0.1"/>
+<text x="54" y="28.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">+10</text>
+<rect x="74.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="91.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+1.4</text>
+<text x="91.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">1월</text>
+<rect x="132.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="149.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+2.9</text>
+<text x="149.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">2월</text>
+<rect x="190.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="207.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+3.5</text>
+<text x="207.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">3월</text>
+<rect x="248.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="265.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+3.5</text>
+<text x="265.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">4월</text>
+<rect x="306.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="323.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+9.3</text>
+<text x="323.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">5월</text>
+<rect x="364.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="381.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+8.3</text>
+<text x="381.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">6월</text>
+<rect x="422.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="439.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+6.4</text>
+<text x="439.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">7월</text>
+<rect x="480.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="497.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+2.8</text>
+<text x="497.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">8월</text>
+<rect x="538.2" y="235.5" width="33.6" height="2.0" rx="5.0" fill="var(--down)" fill-opacity="0.85"/>
+<text x="555.0" y="250.5" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--down)">-2.2</text>
+<text x="555.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">9월</text>
+<rect x="596.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="613.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+6.4</text>
+<text x="613.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">10월</text>
+<rect x="654.2" y="197.3" width="33.6" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="1"/>
+<text x="671.0" y="190.3" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">+5.8</text>
+<text x="671.0" y="284" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.8">11월</text>
+</svg></div>
+    <div class="legend"><span><i class="dot" style="background:var(--up)"></i>증가</span><span><i class="dot" style="background:var(--down)"></i>감소</span></div>
+    <div class="fact" style="margin-top:16px;">
+      <div><div class="k">1~11월 누계</div><div class="v mono">+48.3조원</div></div>
+      <div><div class="k">최대 증가월</div><div class="v mono">5월 +9.3조</div></div>
+      <div><div class="k">유일한 감소월</div><div class="v mono">9월 -2.2조</div></div>
+      <div><div class="k">주택담보대출(11월)</div><div class="v mono">+4.1조</div></div>
+    </div>
+    <ul class="notes">
+      <li>5~7월 석 달간 20조원 넘게 늘었던 가계대출은 9월 분기말 상환·정리로 잠시 줄었다가 10월(+6.4조)·11월(+5.8조) 다시 6조원 안팎으로 늘었습니다.</li>
+      <li>11월 증가분의 대부분은 주택담보대출(+4.1조)입니다. 주택 거래량은 줄었지만 이미 승인된 중도금·이주비 등 집단대출 집행이 두 달 연속 늘었습니다(집단대출 10월 +2.4조 → 11월 +2.7조).</li>
+      <li>신용대출 등 기타대출은 10월 +2.4조에서 11월 +1.7조로 줄었습니다. 개인의 국내 주식 투자가 둔화한 영향입니다.</li>
+    </ul>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <div class="panel-head"><h2>📊 가계신용 구성 (2026년 3분기 말)</h2><span class="panel-sub">한국은행</span></div>
+      <table>
+        <thead><tr><th>구분</th><th class="num">잔액</th><th class="num">전분기 대비</th></tr></thead>
+        <tbody>
+          <tr><td>가계신용 합계</td><td class="num">2,030.5조</td><td class="num up">+9.8조</td></tr>
+          <tr><td>가계대출</td><td class="num">1,896.8조</td><td class="num up">+4.7조</td></tr>
+          <tr><td>· 주택 관련 대출</td><td class="num">-</td><td class="num up">+9.6조</td></tr>
+          <tr><td>· 기타대출(신용 등)</td><td class="num">-</td><td class="num down">-4.9조</td></tr>
+          <tr><td>판매신용(카드 할부 등)</td><td class="num">133.7조</td><td class="num up">+5.0조</td></tr>
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li>3분기 증가폭(9.8조)은 2분기(26.4조)의 3분의 1 수준으로, 2025년 1분기 이후 가장 작았습니다.</li>
+        <li>주택 관련 대출은 9.6조 늘어 2분기(12.2조)보다 둔화했고, 기타대출은 증시 조정으로 4개 분기 만에 감소로 돌아섰습니다.</li>
+        <li>판매신용은 카드 이용액이 늘며 5.0조 증가해 2021년 4분기 이후 가장 크게 늘었습니다.</li>
+        <li>한국은행은 명목 GDP 대비 가계부채 비율이 2분기 81.1%에서 3분기 80% 아래로 내려갈 것으로 봤습니다.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>🏦 은행 가계대출 항목별 잔액</h2><span class="panel-sub">한국은행 · 예금은행, 정책모기지 포함</span></div>
+      <table>
+        <thead><tr><th>구분</th><th class="num">11월 말</th><th class="num">10월 말</th><th class="num">11월 증감</th></tr></thead>
+        <tbody>
+          <tr><td>가계대출 합계</td><td class="num">1,208.6조</td><td class="num">1,203.9조</td><td class="num up">+4.7조</td></tr>
+          <tr><td>주택담보대출</td><td class="num">962.3조</td><td class="num">958.7조</td><td class="num up">+3.6조</td></tr>
+          <tr><td>· 전세자금대출</td><td class="num">-</td><td class="num">-</td><td class="num down">-0.6조</td></tr>
+          <tr><td>기타대출(신용 등)</td><td class="num">245.4조</td><td class="num">244.3조</td><td class="num up">+1.1조</td></tr>
+          <tr><td>기업대출</td><td class="num">1,463.0조</td><td class="num">1,451.8조</td><td class="num up">+11.2조</td></tr>
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li>전세자금대출은 9월 -0.9조, 10월 -0.8조, 11월 -0.6조로 석 달 연속 줄었습니다.</li>
+        <li>기업대출은 9월부터 석 달 연속 10조원 넘게 늘었고, 1~11월 누계 증가액은 99.1조원으로 지난해 같은 기간(57.1조)보다 42조원 많습니다.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>📉 은행권 부문별 연체율 (2026년 9월 말)</h2>
+      <span class="panel-sub">금융감독원 「국내은행 원화대출 연체율」 · 1개월 이상 원리금 연체 기준</span>
+    </div>
+    <div class="row"><div class="lab"><span>전체 원화대출</span><span class="v">0.59%</span></div><div class="bar"><i style="width:64%;background:var(--amber)"></i></div></div>
+<div class="row"><div class="lab"><span>가계대출</span><span class="v">0.41%</span></div><div class="bar"><i style="width:45%;background:var(--link)"></i></div></div>
+<div class="row"><div class="lab"><span>주택담보대출</span><span class="v">0.30%</span></div><div class="bar"><i style="width:33%;background:var(--link)"></i></div></div>
+<div class="row"><div class="lab"><span>가계 기타(신용 등)</span><span class="v">0.79%</span></div><div class="bar"><i style="width:86%;background:var(--up)"></i></div></div>
+<div class="row"><div class="lab"><span>기업대출</span><span class="v">0.72%</span></div><div class="bar"><i style="width:78%;background:var(--up)"></i></div></div>
+<div class="row"><div class="lab"><span>대기업</span><span class="v">0.33%</span></div><div class="bar"><i style="width:36%;background:var(--link)"></i></div></div>
+<div class="row"><div class="lab"><span>중소기업</span><span class="v">0.85%</span></div><div class="bar"><i style="width:92%;background:var(--up)"></i></div></div>
+<div class="row"><div class="lab"><span>중소법인</span><span class="v">0.92%</span></div><div class="bar"><i style="width:100%;background:var(--up)"></i></div></div>
+<div class="row"><div class="lab"><span>개인사업자</span><span class="v">0.74%</span></div><div class="bar"><i style="width:80%;background:var(--up)"></i></div></div>
+    <ul class="notes">
+      <li>9월 말 연체율은 분기 말 상·매각 등 연체채권 정리 효과로 8월(0.69%)보다 0.10%p 내렸지만, 1년 전과 비교하면 모든 부문에서 올랐습니다.</li>
+      <li>신규연체율은 0.09%로 2023년 7월 이후 가장 낮았고, 9월 신규연체 발생액은 2.4조원으로 올해 최저였습니다.</li>
+      <li>다만 연체채권 잔액은 15.1조원으로 1년 전보다 21% 늘었습니다. 금리가 더 올라 상환부담이 커지면 연체율이 다시 반등할 수 있다고 금감원은 봅니다.</li>
+      <li>부실채권비율은 9월 말 0.62%로 6월 말보다 0.01%p 내렸지만, 개인사업자는 0.67%에서 0.72%로 3분기 연속 올랐습니다.</li>
+    </ul>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <div class="panel-head"><h2>🧾 자영업자 대출 연체율 (2026년 2분기 말)</h2><span class="panel-sub">한국은행 금융안정 상황 보고서</span></div>
+      <div class="chart-wrap"><svg class="chart" viewBox="0 0 720 260" role="img">
+<line x1="62" y1="218.0" x2="700" y2="218.0" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="4 3"/>
+<text x="54" y="222.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">0</text>
+<line x1="62" y1="162.6" x2="700" y2="162.6" stroke="currentColor" stroke-opacity="0.1"/>
+<text x="54" y="166.6" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">4</text>
+<line x1="62" y1="107.1" x2="700" y2="107.1" stroke="currentColor" stroke-opacity="0.1"/>
+<text x="54" y="111.1" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">8</text>
+<line x1="62" y1="51.7" x2="700" y2="51.7" stroke="currentColor" stroke-opacity="0.1"/>
+<text x="54" y="55.7" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">12</text>
+<rect x="118.8" y="218.0" width="46.0" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="141.8" y="211.0" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">1.99%</text>
+<text x="141.8" y="244" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">자영업자 전체</text>
+<rect x="278.2" y="218.0" width="46.0" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="301.2" y="211.0" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">0.69%</text>
+<text x="301.2" y="244" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">비취약 차주</text>
+<rect x="437.8" y="218.0" width="46.0" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="460.8" y="211.0" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">3.86%</text>
+<text x="460.8" y="244" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">비은행권 대출</text>
+<rect x="597.2" y="218.0" width="46.0" height="2.0" rx="5.0" fill="var(--up)" fill-opacity="0.85"/>
+<text x="620.2" y="211.0" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="var(--up)">12.71%</text>
+<text x="620.2" y="244" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.5">취약 차주</text>
+</svg></div>
+      <ul class="notes">
+        <li>자영업자 대출 연체율 1.99%는 2012~2026년 장기평균(1.60%)을 웃도는 수준입니다.</li>
+        <li>취약 차주(다중채무자 중 저소득·저신용)의 연체율은 12.71%로, 비취약 차주(0.69%)의 18배가 넘습니다.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>🔍 자영업자 대출의 속사정</h2><span class="panel-sub">2026년 2분기 말 기준</span></div>
+      <div class="fact">
+        <div><div class="k">자영업자 대출</div><div class="v mono">1,098.5조</div></div>
+        <div><div class="k">전체 금융권 대출의</div><div class="v mono">28.2%</div></div>
+        <div><div class="k">차주 수</div><div class="v mono">321.2만 명</div></div>
+        <div><div class="k">1인당 평균 대출</div><div class="v mono">3.42억</div></div>
+        <div><div class="k">연체지속률</div><div class="v mono">80.9%</div></div>
+        <div><div class="k">연체진입률</div><div class="v mono">0.90%</div></div>
+      </div>
+      <ul class="notes">
+        <li>연체지속률 80.9%는 지난 분기에 연체한 차주의 80.9%가 이번 분기에도 연체 상태를 이어갔다는 뜻입니다. 한 번 밀리면 좀처럼 빠져나오지 못한다는 의미입니다.</li>
+        <li>취약 차주는 41.1만 명(전체의 12.8%)이고, 이들이 보유한 대출은 119.2조원(전체의 10.9%)입니다. 1년 새 4.7조원 늘었습니다.</li>
+        <li>은행 대출(645.4조)보다 비은행 대출(453.1조)의 연체율이 3.86%로 훨씬 높습니다.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><h2>📌 기준 안내</h2></div>
+    <ul class="notes">
+      <li><strong>가계신용</strong>: 한국은행 「2026년 3분기 가계신용(잠정)」(2026.11.18 발표). 가계대출과 판매신용을 합친 가장 넓은 가계부채 지표이며, 분기마다 발표됩니다.</li>
+      <li><strong>가계대출 동향</strong>: 금융위원회·금융감독원 「2026년 11월 가계대출 동향(잠정)」(2026.12.10 발표). 은행 잔액은 한국은행 「2026년 11월 금융시장 동향」 기준입니다.</li>
+      <li><strong>연체율</strong>: 금융감독원 「2026년 9월 말 국내은행 원화대출 연체율 현황(잠정)」(2026.11.18 발표). 10월 말 수치는 아직 발표되지 않았습니다.</li>
+      <li><strong>자영업자 대출</strong>: 한국은행 「금융안정 상황」(2026.9.22 발표)의 2026년 2분기 말 분석.</li>
+    </ul>
+  </section>
+
+
+  <footer>
+    <span>기준 시점·출처: 각 항목 표기 · 최종 확인 2026-12-16</span>
+    <span>대한민국 현황판 · kpan24.com</span>
+  </footer>
+  <a class="back-btn" href="/">← 대한민국 현황판 홈으로</a>
+</div>
+</body>
+</html>

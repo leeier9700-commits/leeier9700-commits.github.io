@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>대한민국 현황판 — 데이터로 보는 오늘의 한국</title>
-  <meta name="description" content="대한민국 자영업자 현황, 수도권 부동산·경매 지표, 전국 학교 시국선언 지도 등 꼭 필요한 데이터를 한곳에서 확인하는 포털입니다.">
+  <meta name="description" content="대한민국 자영업자 현황, 수도권 부동산·경매 지표, 환율·금시세·기준금리, 장바구니 체감물가, 가계부채·연체율, 인구·출생아 수, 전국 학교 시국선언 지도 등 꼭 필요한 데이터를 한곳에서 확인하는 포털입니다.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="대한민국 현황판">
-  <meta property="og:description" content="자영업자 창업·폐업 현황, 수도권 부동산·경매 지표, 전국 학교 시국선언 지도 등 한눈에 보는 대한민국 데이터 현황판">
+  <meta property="og:description" content="환율·금시세·기준금리, 장바구니 체감물가, 가계부채·연체율, 인구·출생아 수와 부동산·경매, 자영업자 현황까지 한눈에 보는 대한민국 데이터 현황판">
   <meta property="og:url" content="https://kpan24.com/">
   <link rel="canonical" href="https://kpan24.com/">
   <style>
@@ -187,6 +187,15 @@
     .theme-yellow {
       background: linear-gradient(180deg, #fef1cf 0%, #fef8e7 100%);
     }
+    .theme-green {
+      background: linear-gradient(180deg, #dcf5e6 0%, #eefaf2 100%);
+    }
+    .theme-orange {
+      background: linear-gradient(180deg, #ffe9d6 0%, #fff6ee 100%);
+    }
+    .theme-teal {
+      background: linear-gradient(180deg, #d8f1f2 0%, #edf9f9 100%);
+    }
 
     .card-kicker {
       font-size: 11px;
@@ -296,7 +305,7 @@
 <body>
   <div class="ribbon">
     <span><b>kpan24.com</b> 대한민국 데이터 포털 · 실시간 통계가 반영되었습니다.</span>
-    <a href="/self-employed/">자영업자 현황 보기 ›</a>
+    <a href="/exchange-gold-rate/">환율·금시세 현황 보기 ›</a>
   </div>
 
   <div class="wrap">
@@ -329,21 +338,21 @@
         <div class="cat-icon-box">🗳️</div>
         <span class="cat-label">여론조사</span>
       </a>
-      <a class="cat-item" href="#finance">
-        <div class="cat-icon-box" style="opacity:0.6;">💵</div>
-        <span class="cat-label" style="color:var(--ink-sub);">환율·금시세</span>
-      </a>      
-      <a class="cat-item" href="#prices">
-        <div class="cat-icon-box" style="opacity:0.6;">🛒</div>
-        <span class="cat-label" style="color:var(--ink-sub);">체감물가</span>
+      <a class="cat-item" href="/exchange-gold-rate/">
+        <div class="cat-icon-box">💵</div>
+        <span class="cat-label">환율·금시세</span>
       </a>
-      <a class="cat-item" href="#debt">
-        <div class="cat-icon-box" style="opacity:0.6;">💳</div>
-        <span class="cat-label" style="color:var(--ink-sub);">가계부채</span>
+      <a class="cat-item" href="/living-prices/">
+        <div class="cat-icon-box">🛒</div>
+        <span class="cat-label">체감물가</span>
       </a>
-      <a class="cat-item" href="#population">
-        <div class="cat-icon-box" style="opacity:0.6;">👶</div>
-        <span class="cat-label" style="color:var(--ink-sub);">인구·출생</span>
+      <a class="cat-item" href="/household-debt/">
+        <div class="cat-icon-box">💳</div>
+        <span class="cat-label">가계부채</span>
+      </a>
+      <a class="cat-item" href="/population/">
+        <div class="cat-icon-box">👶</div>
+        <span class="cat-label">인구·출생</span>
       </a>
     </nav>
 
@@ -414,26 +423,7 @@
         </div>
       </a>
 
-      <!-- Card 4: 예정된 현황판 (Warm Yellow) -->
-      <div class="apple-card theme-yellow" style="cursor:default;">
-        <div>
-          <div class="card-kicker" style="color:#b25e00;">12/16(수) 공개 예정</div>
-          <h3 class="card-h">환율 · 금리</h3>
-          <div class="card-price">D-2 오픈 예정</div>
-          <div class="card-desc">원/달러 환율, 국내 금 1돈 시세, 한국은행 기준금리 추이</div>
-        </div>
-        <div class="card-visual">
-          <div class="visual-circle" style="color:#b25e00;">
-            <span class="v-num">D-2</span>
-            <span class="v-sub">제작 대기</span>
-          </div>
-        </div>
-        <div class="card-bottom">
-          <span style="font-size:12px; font-weight:600; color:#b25e00;">수요일 공개</span>
-          <div class="arrow-btn" style="background:#b25e00;">›</div>
-        </div>
-      </div>
-        <!-- Card 5: 정치 여론조사 -->
+      <!-- Card 4: 정치 여론조사 -->
       <a class="apple-card theme-blue" href="/poll.html">
         <div>
           <div class="card-kicker" style="color:#0071e3;">NEW · 오늘 추가</div>
@@ -450,6 +440,86 @@
         <div class="card-bottom">
           <span style="font-size:12px; font-weight:600; color:#0071e3;">여론조사 열기</span>
           <div class="arrow-btn">›</div>
+        </div>
+      </a>
+
+      <!-- Card 6: 환율·금시세·기준금리 (Gold) -->
+      <a class="apple-card theme-yellow" href="/exchange-gold-rate/">
+        <div>
+          <div class="card-kicker" style="color:#b25e00;">NEW · 오늘 추가</div>
+          <h3 class="card-h">환율 · 금시세 · 금리</h3>
+          <div class="card-price">원/달러 1,344.40원</div>
+          <div class="card-desc">금 1돈 701,000원 · 기준금리 3.25% · COFIX 3.74%</div>
+        </div>
+        <div class="card-visual">
+          <div class="visual-circle" style="color:#b25e00;">
+            <span class="v-num">701,000</span>
+            <span class="v-sub">금 1돈 (살 때)</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span style="font-size:12px; font-weight:600; color:#b25e00;">현황판 열기</span>
+          <div class="arrow-btn" style="background:#b25e00;">›</div>
+        </div>
+      </a>
+
+      <!-- Card 7: 장바구니 체감물가 (Green) -->
+      <a class="apple-card theme-green" href="/living-prices/">
+        <div>
+          <div class="card-kicker" style="color:#0e8a55;">NEW · 오늘 추가</div>
+          <h3 class="card-h">장바구니 체감물가</h3>
+          <div class="card-price">소비자물가 2.7%</div>
+          <div class="card-desc">생활물가 2.3% · 배추 -27.4% · 외식 +3.0% · 기름값 +11.1%</div>
+        </div>
+        <div class="card-visual">
+          <div class="visual-circle" style="color:#0e8a55;">
+            <span class="v-num">2.7%</span>
+            <span class="v-sub">11월 소비자물가</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span style="font-size:12px; font-weight:600; color:#0e8a55;">물가 보기</span>
+          <div class="arrow-btn" style="background:#0e8a55;">›</div>
+        </div>
+      </a>
+
+      <!-- Card 8: 가계부채·연체율 (Orange) -->
+      <a class="apple-card theme-orange" href="/household-debt/">
+        <div>
+          <div class="card-kicker" style="color:#c2410c;">NEW · 오늘 추가</div>
+          <h3 class="card-h">가계부채 · 연체율</h3>
+          <div class="card-price">가계신용 2,030.5조원</div>
+          <div class="card-desc">은행 가계대출 1,208.6조 · 연체율 0.59% · 자영업자 1.99%</div>
+        </div>
+        <div class="card-visual">
+          <div class="visual-circle" style="color:#c2410c;">
+            <span class="v-num">0.59%</span>
+            <span class="v-sub">은행 연체율</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span style="font-size:12px; font-weight:600; color:#c2410c;">부채 보기</span>
+          <div class="arrow-btn" style="background:#c2410c;">›</div>
+        </div>
+      </a>
+
+      <!-- Card 9: 인구·출생아 수 (Teal) -->
+      <a class="apple-card theme-teal" href="/population/">
+        <div>
+          <div class="card-kicker" style="color:#0b7285;">NEW · 오늘 추가</div>
+          <h3 class="card-h">인구 · 출생아 수</h3>
+          <div class="card-price">9월 출생아 25,113명</div>
+          <div class="card-desc">1~9월 +14.3% · 합계출산율 0.90명 · 65세 이상 21.6%</div>
+        </div>
+        <div class="card-visual">
+          <div class="visual-circle" style="color:#0b7285;">
+            <span class="v-num">0.90</span>
+            <span class="v-sub">3분기 합계출산율</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span style="font-size:12px; font-weight:600; color:#0b7285;">인구 보기</span>
+          <div class="arrow-btn" style="background:#0b7285;">›</div>
         </div>
       </a>
     </main>
