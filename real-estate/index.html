@@ -271,14 +271,14 @@
 
     <section class="kpi-grid">
       <div class="kpi">
-        <div class="label">서울 아파트 주간 매매 (12월 1주)</div>
-        <div class="value down">-0.05%</div>
-        <div class="sub">2주 연속 하락 · 올해 누적 +9.09%</div>
+        <div class="label">서울 아파트 주간 매매 (12월 2주)</div>
+        <div class="value down">-0.10%</div>
+        <div class="sub">3주 연속 하락 · 지난주 -0.05%에서 낙폭 확대 · 올해 누적 +8.75%</div>
       </div>
       <div class="kpi">
-        <div class="label">수도권 아파트 주간 전세 (12월 1주)</div>
-        <div class="value up">+0.12%</div>
-        <div class="sub">서울 +0.10% · 경기 +0.15% · 인천 +0.09%</div>
+        <div class="label">수도권 아파트 주간 전세 (12월 2주)</div>
+        <div class="value up">+0.09%</div>
+        <div class="sub">서울 +0.06% · 경기 +0.12% · 인천 +0.06%</div>
       </div>
       <div class="kpi">
         <div class="label">전국 미분양 주택 (10월 말)</div>
@@ -295,7 +295,7 @@
     <section class="panel">
       <div class="panel-head">
         <h2>📈 전국 아파트 주간 매매 · 전세 변동률 추이</h2>
-        <span class="panel-sub">한국부동산원 (2026년 10월 2주 ~ 12월 1주, 전주 대비 %)</span>
+        <span class="panel-sub">한국부동산원 (2026년 10월 2주 ~ 12월 2주, 전주 대비 %)</span>
       </div>
       <div class="chart-wrap">
         <svg class="trend" viewBox="0 0 640 220" aria-label="주간 매매 전세 변동률 추이 그래프">
@@ -311,44 +311,45 @@
           <text x="6" y="124" font-size="11" fill="#94a3b8">+0.05%</text>
           <text x="6" y="169" font-size="11" fill="#94a3b8">0.00%</text>
 
-          <!-- 전세 (0.11, 0.11, 0.10, 0.10, 0.10, 0.08, 0.09, 0.07, 0.07) -->
-          <!-- x: 70, 135, 200, 265, 330, 395, 460, 525, 590 -->
+          <!-- 전세 (0.11, 0.11, 0.10, 0.10, 0.10, 0.08, 0.09, 0.07, 0.07, 0.05) -->
+          <!-- x: 70, 128, 186, 245, 303, 361, 419, 478, 536, 594 -->
           <!-- y = 165 - (val / 0.05) * 45 -->
-          <path d="M70 66 L135 66 L200 75 L265 75 L330 75 L395 93 L460 84 L525 102 L590 102"
+          <path d="M70 66 L128 66 L186 75 L245 75 L303 75 L361 93 L419 84 L478 102 L536 102 L594 120"
                 fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- 매매 (0.10, 0.08, 0.07, 0.07, 0.07, 0.06, 0.05, 0.03, 0.02) -->
-          <path d="M70 75 L135 93 L200 102 L265 102 L330 102 L395 111 L460 120 L525 138 L590 147"
+          <!-- 매매 (0.10, 0.08, 0.07, 0.07, 0.07, 0.06, 0.05, 0.03, 0.02, 0.00) -->
+          <path d="M70 75 L128 93 L186 102 L245 102 L303 102 L361 111 L419 120 L478 138 L536 147 L594 165"
                 fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
           <!-- Points 전세 -->
-          <circle cx="70" cy="66" r="4" fill="#e11d48"/><circle cx="135" cy="66" r="4" fill="#e11d48"/>
-          <circle cx="200" cy="75" r="4" fill="#e11d48"/><circle cx="265" cy="75" r="4" fill="#e11d48"/>
-          <circle cx="330" cy="75" r="4" fill="#e11d48"/><circle cx="395" cy="93" r="4" fill="#e11d48"/>
-          <circle cx="460" cy="84" r="4" fill="#e11d48"/><circle cx="525" cy="102" r="4" fill="#e11d48"/>
-          <circle cx="590" cy="102" r="5" fill="#e11d48"/>
+          <circle cx="70" cy="66" r="4" fill="#e11d48"/><circle cx="128" cy="66" r="4" fill="#e11d48"/>
+          <circle cx="186" cy="75" r="4" fill="#e11d48"/><circle cx="245" cy="75" r="4" fill="#e11d48"/>
+          <circle cx="303" cy="75" r="4" fill="#e11d48"/><circle cx="361" cy="93" r="4" fill="#e11d48"/>
+          <circle cx="419" cy="84" r="4" fill="#e11d48"/><circle cx="478" cy="102" r="4" fill="#e11d48"/>
+          <circle cx="536" cy="102" r="4" fill="#e11d48"/><circle cx="594" cy="120" r="5" fill="#e11d48"/>
 
           <!-- Points 매매 -->
-          <circle cx="70" cy="75" r="4" fill="#2563eb"/><circle cx="135" cy="93" r="4" fill="#2563eb"/>
-          <circle cx="200" cy="102" r="4" fill="#2563eb"/><circle cx="265" cy="102" r="4" fill="#2563eb"/>
-          <circle cx="330" cy="102" r="4" fill="#2563eb"/><circle cx="395" cy="111" r="4" fill="#2563eb"/>
-          <circle cx="460" cy="120" r="4" fill="#2563eb"/><circle cx="525" cy="138" r="4" fill="#2563eb"/>
-          <circle cx="590" cy="147" r="5" fill="#2563eb"/>
+          <circle cx="70" cy="75" r="4" fill="#2563eb"/><circle cx="128" cy="93" r="4" fill="#2563eb"/>
+          <circle cx="186" cy="102" r="4" fill="#2563eb"/><circle cx="245" cy="102" r="4" fill="#2563eb"/>
+          <circle cx="303" cy="102" r="4" fill="#2563eb"/><circle cx="361" cy="111" r="4" fill="#2563eb"/>
+          <circle cx="419" cy="120" r="4" fill="#2563eb"/><circle cx="478" cy="138" r="4" fill="#2563eb"/>
+          <circle cx="536" cy="147" r="4" fill="#2563eb"/><circle cx="594" cy="165" r="5" fill="#2563eb"/>
 
           <!-- X Labels -->
-          <text x="54" y="195" font-size="11" fill="#94a3b8">10.2주</text>
-          <text x="119" y="195" font-size="11" fill="#94a3b8">10.3주</text>
-          <text x="184" y="195" font-size="11" fill="#94a3b8">10.4주</text>
-          <text x="249" y="195" font-size="11" fill="#94a3b8">11.1주</text>
-          <text x="314" y="195" font-size="11" fill="#94a3b8">11.2주</text>
-          <text x="379" y="195" font-size="11" fill="#94a3b8">11.3주</text>
-          <text x="444" y="195" font-size="11" fill="#94a3b8">11.4주</text>
-          <text x="509" y="195" font-size="11" fill="#94a3b8">11.5주</text>
-          <text x="574" y="195" font-size="11" fill="#94a3b8" font-weight="700">12.1주</text>
+          <text x="56" y="195" font-size="11" fill="#94a3b8">10.2주</text>
+          <text x="114" y="195" font-size="11" fill="#94a3b8">10.3주</text>
+          <text x="172" y="195" font-size="11" fill="#94a3b8">10.4주</text>
+          <text x="231" y="195" font-size="11" fill="#94a3b8">11.1주</text>
+          <text x="289" y="195" font-size="11" fill="#94a3b8">11.2주</text>
+          <text x="347" y="195" font-size="11" fill="#94a3b8">11.3주</text>
+          <text x="405" y="195" font-size="11" fill="#94a3b8">11.4주</text>
+          <text x="464" y="195" font-size="11" fill="#94a3b8">11.5주</text>
+          <text x="522" y="195" font-size="11" fill="#94a3b8">12.1주</text>
+          <text x="578" y="195" font-size="11" fill="#94a3b8" font-weight="700">12.2주</text>
         </svg>
       </div>
       <div class="legend">
-        <span><i class="dot" style="background:#2563eb"></i> 전국 매매 (+0.02%)</span>
-        <span><i class="dot" style="background:#e11d48"></i> 전국 전세 (+0.07%)</span>
+        <span><i class="dot" style="background:#2563eb"></i> 전국 매매 (+0.00%)</span>
+        <span><i class="dot" style="background:#e11d48"></i> 전국 전세 (+0.05%)</span>
       </div>
     </section>
 
@@ -356,24 +357,29 @@
       <section class="panel">
         <div class="panel-head">
           <h2>🏙️ 권역 · 서울 주요 구 주간 동향</h2>
-          <span class="panel-sub">2026-12-07 기준</span>
+          <span class="panel-sub">2026-12-14 기준</span>
         </div>
         <table>
           <thead>
             <tr><th>지역</th><th class="num">매매</th><th class="num">전세</th></tr>
           </thead>
           <tbody>
-            <tr><td>전국</td><td class="num up">+0.02%</td><td class="num up">+0.07%</td></tr>
-            <tr><td>수도권</td><td class="num up">+0.04%</td><td class="num up">+0.12%</td></tr>
-            <tr><td>서울 전체</td><td class="num down">-0.05%</td><td class="num up">+0.10%</td></tr>
-            <tr><td>경기</td><td class="num up">+0.10%</td><td class="num up">+0.15%</td></tr>
-            <tr><td>인천</td><td class="num down">-0.02%</td><td class="num up">+0.09%</td></tr>
-            <tr><td>지방</td><td class="num down">-0.01%</td><td class="num up">+0.02%</td></tr>
-            <tr><td>서울 송파구</td><td class="num down">-0.58%</td><td class="num flat">-</td></tr>
-            <tr><td>서울 강남구</td><td class="num down">-0.38%</td><td class="num flat">-</td></tr>
-            <tr><td>서울 노원구</td><td class="num up">+0.20%</td><td class="num flat">-</td></tr>
+            <tr><td>전국</td><td class="num flat">0.00%</td><td class="num up">+0.05%</td></tr>
+            <tr><td>수도권</td><td class="num up">+0.01%</td><td class="num up">+0.09%</td></tr>
+            <tr><td>서울 전체</td><td class="num down">-0.10%</td><td class="num up">+0.06%</td></tr>
+            <tr><td>경기</td><td class="num up">+0.07%</td><td class="num up">+0.12%</td></tr>
+            <tr><td>인천</td><td class="num down">-0.01%</td><td class="num up">+0.06%</td></tr>
+            <tr><td>지방</td><td class="num down">-0.02%</td><td class="num up">+0.02%</td></tr>
+            <tr><td>서울 송파구</td><td class="num down">-0.76%</td><td class="num flat">-</td></tr>
+            <tr><td>서울 강남구</td><td class="num down">-0.45%</td><td class="num flat">-</td></tr>
+            <tr><td>서울 노원구</td><td class="num up">+0.09%</td><td class="num flat">-</td></tr>
           </tbody>
         </table>
+        <div style="margin-top:14px; font-size:12.5px; color:var(--ink-sub); line-height:1.55;">
+          • 서울 하락 자치구가 8곳에서 <strong>10곳</strong>으로 늘었고, 전국 182개 시·군·구 중 하락 지역도 81곳에서 <strong>92곳</strong>으로 증가했습니다.<br>
+          • 송파(-0.76%)는 15주째 하락하며 4년 만에 가장 큰 폭으로 떨어졌고, 강남(-0.45%)·서초(-0.27%)·용산(-0.08%)·성동(-0.07%)이 뒤를 이었습니다.<br>
+          • 전국 매매가 보합으로 돌아선 것은 지난해 9월 1주 이후 처음이며, 서울 전세는 올해 누계 9.85% 올라 지난해 같은 기간(3.38%)의 세 배 가깝습니다.
+        </div>
       </section>
 
       <section class="panel">
