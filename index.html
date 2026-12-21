@@ -302,6 +302,28 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+
+    /* Compact mobile: more cards per screen (2026-12-21) */
+    @media (max-width: 640px) {
+      .wrap { padding: 16px 12px 48px; }
+      .header-row { margin-bottom: 16px; }
+      .header-title h1 { font-size: 30px; }
+      .header-title p { font-size: 15px; margin-top: 6px; }
+      .cat-strip { gap: 14px; padding-bottom: 12px; margin-bottom: 18px; }
+      .cat-item { width: 60px; }
+      .cat-icon-box { width: 48px; height: 48px; border-radius: 14px; }
+      .cards-scroll { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 28px; }
+      .apple-card { min-height: 0; padding: 14px 12px; border-radius: 18px; }
+      .card-kicker { font-size: 9.5px; }
+      .card-h { font-size: 16px; line-height: 1.2; }
+      .card-price { font-size: 12.5px; margin-top: 4px; }
+      .card-desc { font-size: 11px; margin-top: 5px; line-height: 1.4; }
+      .card-visual { margin: 10px 0 8px; }
+      .visual-circle { width: 82px; height: 82px; }
+      .v-num { font-size: 19px; }
+      .v-sub { font-size: 9.5px; text-align: center; padding: 0 4px; }
+      .arrow-btn { width: 28px; height: 28px; font-size: 13px; }
+    }
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6NJWTRXQ59"></script>
@@ -529,6 +551,46 @@
         <div class="card-bottom">
           <span style="font-size:12px; font-weight:600; color:#0b7285;">인구 보기</span>
           <div class="arrow-btn" style="background:#0b7285;">›</div>
+        </div>
+      </a>
+
+      <!-- Card 10: 청년 고용 (Blue) -->
+      <a class="apple-card theme-blue" href="#">
+        <div>
+          <div class="card-kicker" style="color:#0071e3;">NEW · 오늘 추가</div>
+          <h3 class="card-h">청년 고용 · 실업률</h3>
+          <div class="card-price">청년 취업자 49개월 연속 감소</div>
+          <div class="card-desc">11월 청년 취업자 334.5만명 · 고용률 43.2% · 실업률 4.8%</div>
+        </div>
+        <div class="card-visual">
+          <div class="visual-circle" style="color:#0071e3;">
+            <span class="v-num">-14.6만</span>
+            <span class="v-sub">청년 취업자 감소</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span style="font-size:12px; font-weight:600; color:#0071e3;">고용 보기</span>
+          <div class="arrow-btn" style="background:#0071e3;">›</div>
+        </div>
+      </a>
+
+      <!-- Card 11: 겨울 전기요금 (Yellow) -->
+      <a class="apple-card theme-yellow" href="#">
+        <div>
+          <div class="card-kicker" style="color:#b25e00;">NEW · 오늘 추가</div>
+          <h3 class="card-h">겨울 전기요금</h3>
+          <div class="card-price">400kWh 넘으면 요금 폭탄</div>
+          <div class="card-desc">400kWh 약 83,530원 · 401kWh 약 90,310원 · 3단계 307.3원/kWh</div>
+        </div>
+        <div class="card-visual">
+          <div class="visual-circle" style="color:#b25e00;">
+            <span class="v-num">+6,800원</span>
+            <span class="v-sub">401kWh부터</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span style="font-size:12px; font-weight:600; color:#b25e00;">요금 보기</span>
+          <div class="arrow-btn" style="background:#b25e00;">›</div>
         </div>
       </a>
     </main>
