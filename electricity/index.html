@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>겨울 전기요금 · 누진 구간별 요금 — 대한민국 현황판</title>
+<meta name="description" content="주택용 전기요금 누진 구간표와 사용량별 예상 요금. 400kWh 약 83,530원, 401kWh 약 90,320원으로 6,800원 뛰는 이유를 확인합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="겨울 전기요금 · 누진 구간별 요금 — 대한민국 현황판">
+<meta property="og:description" content="주택용 전기요금 누진 구간표와 사용량별 예상 요금. 400kWh 약 83,530원, 401kWh 약 90,320원으로 6,800원 뛰는 이유를 확인합니다.">
+<meta property="og:url" content="https://kpan24.com/electricity/">
+<link rel="canonical" href="https://kpan24.com/electricity/">
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73;
+    --line:rgba(0,0,0,.08); --link:#0066cc;
+    --up:#d70015; --down:#0066cc; --green:#0e8a55; --amber:#b25e00;
+    --chip:#f0f0f2; --shadow:0 8px 24px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#a1a1a6;
+      --line:rgba(255,255,255,.14); --link:#2997ff;
+      --up:#ff6961; --down:#64d2ff; --green:#30d158; --amber:#ffd60a;
+      --chip:#2c2c2e; --shadow:0 8px 24px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Pretendard","Apple SD Gothic Neo",sans-serif;
+    line-height:1.47;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:30px 20px 90px}
+  a{color:var(--link);text-decoration:none}
+  .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .home-btn{font-size:13.5px;font-weight:600}
+  .badge{font-size:12px;font-weight:600;color:var(--sub);background:var(--chip);
+    padding:5px 11px;border-radius:999px;white-space:nowrap}
+  h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.1}
+  .lead{color:var(--sub);font-size:16.5px;margin:0 0 26px;max-width:760px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:14px;margin-bottom:26px}
+  .kpi{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+  .kpi .value{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(26px,3.4vw,32px);
+    font-weight:800;letter-spacing:-.03em;margin:8px 0 3px;line-height:1.1}
+  .kpi .value small{font-family:inherit;font-size:15px;font-weight:700;margin-left:2px}
+  .kpi .sub{font-size:12.5px;color:var(--sub);line-height:1.4}
+  .panel{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+  .panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+  .panel-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .panel-sub{font-size:12.5px;color:var(--sub)}
+  .chart-wrap{width:100%;overflow-x:auto}
+  svg.chart{width:100%;min-width:520px;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;font-weight:600;margin-top:10px;color:var(--sub)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{font-size:12px;color:var(--sub);font-weight:700}
+  td.num,th.num{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+  tr:last-child td{border-bottom:0}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--sub)}
+  .row{margin:11px 0}
+  .row .lab{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600;margin-bottom:5px}
+  .row .lab .v{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+  .bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:5px}
+  /* diverging bars */
+  .diverge{display:grid;grid-template-columns:1fr 2px 1fr;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+  .diverge .dl{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+  .diverge .axis{background:var(--line);align-self:stretch}
+  .diverge .dr{display:flex;align-items:center;gap:6px}
+  .diverge .blk{height:12px;border-radius:4px}
+  .diverge .nm{font-weight:600}
+  .diverge .pc{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;white-space:nowrap}
+  .fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:4px}
+  .fact div{background:var(--chip);border-radius:14px;padding:12px 14px}
+  .fact .k{font-size:11.5px;color:var(--sub);font-weight:600}
+  .fact .v{font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+  .fact .v.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  ul.notes{margin:6px 0 0;padding-left:18px;font-size:12.8px;color:var(--sub);line-height:1.6}
+  ul.notes li{margin-bottom:5px}
+  ul.notes strong{color:var(--ink)}
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+  .back-btn{display:inline-block;margin-top:18px;background:var(--ink);color:var(--card);
+    font-size:14px;font-weight:700;padding:12px 20px;border-radius:999px}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--sub);font-size:12.5px}
+  .warn{color:var(--up);font-weight:700}
+  @media (max-width:640px){.wrap{padding:18px 12px 60px}.kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px}.kpi{padding:14px}.panel{padding:16px 12px}table{font-size:12.5px}th,td{padding:8px 5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar"><a class="home-btn" href="/">‹ 대한민국 현황판</a><span class="badge">2026년 12월 21일 기준</span></div>
+
+<h1>겨울 전기요금</h1>
+<p class="lead">겨울(기타계절)에는 200kWh, 400kWh에서 누진 구간이 바뀌어요. 특히 400kWh를 1kWh만 넘겨도 요금이 약 6,800원 뛰어요.</p>
+<div class="kpi-grid">
+ <div class="kpi"><div class="label">400kWh (저압)</div><div class="value">83,530<small>원</small></div><div class="sub">2단계 상한</div></div>
+ <div class="kpi"><div class="label">401kWh (저압)</div><div class="value">90,320<small>원</small></div><div class="sub">3단계 진입 · +6,790원</div></div>
+ <div class="kpi"><div class="label">3단계 단가</div><div class="value">307.3<small>원/kWh</small></div><div class="sub">기본요금 1,600원 → 7,300원</div></div>
+ <div class="kpi"><div class="label">슈퍼유저 (12~2월)</div><div class="value">736.2<small>원/kWh</small></div><div class="sub">1,000kWh 초과분</div></div>
+</div>
+<div class="panel"><h2>누진 구간표 (겨울·기타계절)</h2>
+<table><tr><th>구간</th><th>저압 기본요금</th><th>저압 단가</th><th>고압 기본요금</th><th>고압 단가</th></tr>
+<tr><td>1단계 200kWh 이하</td><td>910원</td><td>120.0원</td><td>730원</td><td>105.0원</td></tr>
+<tr><td>2단계 201~400kWh</td><td>1,600원</td><td>214.6원</td><td>1,260원</td><td>174.0원</td></tr>
+<tr><td>3단계 400kWh 초과</td><td>7,300원</td><td>307.3원</td><td>6,060원</td><td>242.3원</td></tr>
+<tr><td>슈퍼유저 1,000kWh 초과분 (12~2월)</td><td>7,300원</td><td>736.2원</td><td>-</td><td>-</td></tr></table>
+<p style="font-size:12.5px;color:var(--sub)">아파트는 보통 고압, 단독주택·빌라는 저압이에요. 여기에 기후환경요금 9원/kWh, 연료비조정요금 5원/kWh, 부가가치세 10%, 전력산업기반기금 2.7%가 붙어요.</p></div>
+<div class="panel"><h2>사용량별 예상 요금 (한 달)</h2>
+<table><tr><th>월 사용량</th><th>저압</th><th>고압 (아파트)</th></tr>
+<tr><td>100kWh</td><td>16,130원</td><td>14,230원</td></tr>
+<tr><td>150kWh</td><td>23,680원</td><td>20,940원</td></tr>
+<tr><td>200kWh</td><td>31,230원</td><td>27,650원</td></tr>
+<tr><td>250kWh</td><td>44,890원</td><td>38,840원</td></tr>
+<tr><td>300kWh</td><td>57,770원</td><td>49,430원</td></tr>
+<tr><td>350kWh</td><td>70,650원</td><td>60,020원</td></tr>
+<tr><td>400kWh</td><td>83,530원</td><td>70,620원</td></tr>
+<tr class="warn"><td>401kWh</td><td>90,320원</td><td>76,320원</td></tr>
+<tr><td>450kWh</td><td>108,060원</td><td>90,470원</td></tr>
+<tr><td>500kWh</td><td>126,170원</td><td>104,910원</td></tr>
+<tr><td>600kWh</td><td>162,380원</td><td>133,800원</td></tr>
+<tr><td>800kWh</td><td>234,800원</td><td>191,570원</td></tr>
+<tr><td>1000kWh</td><td>307,220원</td><td>249,340원</td></tr>
+</table>
+<p style="font-size:12.5px;color:var(--sub)">할인·TV 수신료 제외 추정치예요. 실제 청구액은 검침 기간과 할인 적용에 따라 달라져요.</p></div>
+<div class="panel"><h2>난방기구별 한 달 전기세</h2>
+<table><tr><th>난방기구</th><th>사용</th><th>한 달 사용량</th><th>늘어나는 요금</th></tr>
+<tr><td>1인용 전기장판</td><td>150W · 하루 8시간</td><td>36kWh</td><td>약 7,700원</td></tr>
+<tr><td>2인용 전기장판</td><td>250W · 하루 8시간</td><td>60kWh</td><td>약 12,900원</td></tr>
+<tr><td>전기히터</td><td>1,000W · 하루 3시간</td><td>90kWh</td><td>약 19,300원</td></tr>
+<tr><td>온풍기</td><td>2,000W · 하루 3시간</td><td>180kWh</td><td>약 47,100원</td></tr>
+<tr><td>온풍기</td><td>2,000W · 하루 6시간</td><td>360kWh</td><td>약 102,400원</td></tr></table>
+<p>몸을 데우는 전기장판은 밤새 켜도 만 원이 안 되지만, 방 공기를 데우는 온풍기는 하루 3시간만 돌려도 5만원 가까이 나와요. 평소 사용량이 350kWh를 넘는 집은 히터를 더 쓰면 바로 3단계로 넘어가니 한전ON 앱에서 누적 사용량을 보면서 쓰세요.</p>
+<p style="font-size:12.5px;color:var(--sub)">출처: 한국전력 주택용 요금표 (2026년 4분기 단가 기준)</p></div>
+
+<footer style="margin-top:36px;font-size:12px;color:var(--sub)"><span>Copyright © 2026 kpan24.com. All rights reserved.</span></footer>
+</div>
+</body>
+</html>
