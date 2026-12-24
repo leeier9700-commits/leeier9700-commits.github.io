@@ -383,7 +383,7 @@ function initMap(){
   map.on('click',()=>clearActive());
   if(typeof L.markerClusterGroup==='function'){
     markerLayer=L.markerClusterGroup({
-      showCoverageOnHover:false, maxClusterRadius:46, spiderfyOnMaxZoom:true, zoomToBoundsOnClick:true,
+      showCoverageOnHover:false, maxClusterRadius:46, spiderfyOnMaxZoom:true, zoomToBoundsOnClick:true, disableClusteringAtZoom:16,
       iconCreateFunction:cluster=>L.divIcon({className:'cl-wrap',html:'<div class="cl-count">'+cluster.getChildCount()+'</div>',iconSize:[34,34],iconAnchor:[17,17]})
     });
   }else{
@@ -432,14 +432,12 @@ function showOnMap(id){
   }
   const m=markers.get(id);
   if(m && markerLayer && !markerLayer.hasLayer(m)) markerLayer.addLayer(m);
-  const z = it.type==='rally' ? (it.status==='ongoing' ? 8 : 13) : 15;
-  map.flyTo([it.lat,it.lng], z, {duration:0.6});
+  map.flyTo([it.lat,it.lng], 16, {duration:0.6});
   if(window.innerWidth<900) document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});
   window.setTimeout(()=>{
     if(!m) return;
-    if(markerLayer && typeof markerLayer.zoomToShowLayer==='function'){ markerLayer.zoomToShowLayer(m, ()=>{ try{ m.openPopup(); }catch(e){} }); }
-    else { try{ m.openPopup(); }catch(e){} }
-  }, 750);
+    try{ if(markerLayer && markerLayer.getVisibleParent && markerLayer.getVisibleParent(m)!==m && typeof markerLayer.zoomToShowLayer==='function'){ markerLayer.zoomToShowLayer(m, ()=>{ try{ m.openPopup(); }catch(e){} }); } else { m.openPopup(); } }catch(e){}
+  }, 900);
 }
 
 /* ---------- list rendering ---------- */
